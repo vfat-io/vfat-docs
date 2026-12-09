@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850137260079">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850141553800">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -12,7 +12,7 @@
     <!-- Primary Meta Tags -->
     <title>Portfolio View</title>
     <meta name="title" content="Portfolio View">
-    <meta name="description" content="Main view After connecting your wallet, or entering a 0x address or ENS name, you are shown that wallet's positions on all chains. You can see the balance, current price and $ total for each position.">
+    <meta name="description" content="vfat.io/portfolio displays all liquidity positions, farms, vaults, lending accounts, locks, and wallet tokens across supported EVM chains. Legacy /deposits and /positions links redirect here.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://docs.vfat.io/portfolio/">
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://docs.vfat.io/portfolio/">
     <meta property="og:title" content="Portfolio View">
-    <meta property="og:description" content="Main view After connecting your wallet, or entering a 0x address or ENS name, you are shown that wallet's positions on all chains. You can see the balance, current price and $ total for each position.">
+    <meta property="og:description" content="vfat.io/portfolio displays all liquidity positions, farms, vaults, lending accounts, locks, and wallet tokens across supported EVM chains. Legacy /deposits and /positions links redirect here.">
     <meta property="og:image" content="https://docs.vfat.io/img/portfolio/main-view.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://docs.vfat.io/portfolio/">
     <meta name="twitter:title" content="Portfolio View">
-    <meta name="twitter:description" content="Main view After connecting your wallet, or entering a 0x address or ENS name, you are shown that wallet's positions on all chains. You can see the balance, current price and $ total for each position.">
+    <meta name="twitter:description" content="vfat.io/portfolio displays all liquidity positions, farms, vaults, lending accounts, locks, and wallet tokens across supported EVM chains. Legacy /deposits and /positions links redirect here.">
     <meta name="twitter:image" content="https://docs.vfat.io/img/portfolio/main-view.png">
     <meta name="twitter:image:alt" content="Portfolio View">
 
@@ -43,11 +43,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../resources/css/retype.css?v=4.6.0.850137260079" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.850141553800" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850137260079" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850141553800" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850137260079" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850141553800" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -157,32 +157,74 @@
 
                 <!-- Page content  -->
 <h1 id="portfolio-view">Portfolio View</h1>
-<p><figure class="content-center">
+<p><a href="https://vfat.io/portfolio">vfat.io/portfolio</a> displays all liquidity positions, farms, vaults, lending accounts, locks, and wallet tokens across supported EVM chains. Legacy <code translate="no" v-pre>/deposits</code> and <code translate="no" v-pre>/positions</code> links redirect here.</p>
+<figure class="content-center">
     <img src="../img/portfolio/main-view.png" alt="Main view" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="893" height="793" />
     <figcaption class="caption">Main view</figcaption>
 </figure>
-After connecting your wallet, or entering a 0x address or ENS name, you are shown that wallet&#x27;s positions on all chains. You can see the balance, current price and $ total for each position.</p>
-<p>You can search for a specific token:</p>
+<p>After connecting a wallet or entering a <code translate="no" v-pre>0x</code> address or ENS name, Portfolio lists every holding with its balance, current price, USD total, and status. Concentrated-liquidity rows include a range bar showing whether the pool price is inside or outside your range, and the <strong>Portfolio</strong> header count displays a red indicator when any position is out of range.</p>
+<p>You can search by token symbol, pair (<code translate="no" v-pre>ETH/USDC</code>), tick spacing (<code translate="no" v-pre>CL100</code>), exclusion (<code translate="no" v-pre>-wstETH</code>), or contract address:</p>
 <figure class="content-center">
     <img src="../img/portfolio/search-bar.png" alt="Token search" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="718" height="49" />
     <figcaption class="caption">Token search</figcaption>
 </figure>
-<p>And filter by chain or balance type:</p>
+<p>Filter by chain, protocol, position type (Farms, Pools, Vaults, Locks, Lending, Tokens), status (Active, Out of range, Inactive), value (defaults to <code translate="no" v-pre>&gt;= $1.50</code>), APR, or automation state. Group rows by chain, protocol, or status to run <a href="../moves-and-batch/">Moves &amp; Batch Actions</a>:</p>
 <figure class="content-center">
     <img src="../img/portfolio/token-filter.png" alt="Filter options" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="445" height="353" />
     <figcaption class="caption">Filter options</figcaption>
 </figure>
-<p>You can add multiple addresses using the add button:</p>
+<h3 id="multiple-wallets">Multiple Wallets</h3>
+<p>Add additional connected or watched addresses in the wallet center:</p>
 <figure class="content-center">
     <img src="../img/portfolio/add-address.png" alt="Add addresses" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="735" height="72" />
     <figcaption class="caption">Add addresses</figcaption>
 </figure>
-<p>When viewing multiple wallets, you can see a breakdown of which wallet holds which asset by expanding the asset row:</p>
+<p>When viewing multiple wallets, expand any asset row to see which wallet holds which balance:</p>
 <figure class="content-center">
     <img src="../img/portfolio/sub-balances.png" alt="Sub-balances" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="707" height="249" />
     <figcaption class="caption">Sub-balances</figcaption>
 </figure>
-<p>Clicking on the link next to a token price brings up the liquidity page, for example <a href="https://vfat.io/token?chainId=1&amp;tokenAddress=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48">Mainnet USDC</a></p>
+<p>Actions on another wallet&#x27;s row quote for that wallet automatically; before signing, the transaction dialog switches or connects the owning wallet.</p>
+<h3 id="position-analytics-and-history">Position Analytics and History</h3>
+<p>Selecting any Sickle position opens its action pane alongside performance analytics and full transaction <strong>History</strong>:</p>
+<retype-table copy-text="| Section | What it shows |
+| --- | --- |
+| **Total PnL**, **ROI**, **APR** | Lifetime performance across rebalances, including harvested fees and rewards (reopening after a full exit starts a new PnL period while History keeps prior transactions) |
+| **Where your PnL came from** | Splits Total PnL into hold return, LP fees (paid, compounded, unclaimed), rewards, impermanent loss (realized and current), and vfat fees, alongside wallet gas paid |
+| **In range, 30d** | Daily pips over the last 30 UTC days showing whether pool price reached a concentrated position's range |
+| **Rebalances (24h)** and **Cost breakdown** | Completed rebalance count, average interval, vfat fees, automation gas, and wallet gas |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Section</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total PnL</strong>, <strong>ROI</strong>, <strong>APR</strong></td>
+<td>Lifetime performance across rebalances, including harvested fees and rewards (reopening after a full exit starts a new PnL period while History keeps prior transactions)</td>
+</tr>
+<tr>
+<td><strong>Where your PnL came from</strong></td>
+<td>Splits Total PnL into hold return, LP fees (paid, compounded, unclaimed), rewards, impermanent loss (realized and current), and vfat fees, alongside wallet gas paid</td>
+</tr>
+<tr>
+<td><strong>In range, 30d</strong></td>
+<td>Daily pips over the last 30 UTC days showing whether pool price reached a concentrated position&#x27;s range</td>
+</tr>
+<tr>
+<td><strong>Rebalances (24h)</strong> and <strong>Cost breakdown</strong></td>
+<td>Completed rebalance count, average interval, vfat fees, automation gas, and wallet gas</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Unstaked V3/V4 range NFTs held directly in your wallet also display PnL, fees earned, net deposits, and time in range since mint or transfer where measurable.</p>
+<h3 id="token-liquidity">Token Liquidity</h3>
+<p>Clicking the link next to a token price opens its liquidity page, for example <a href="https://vfat.io/token?chainId=1&amp;tokenAddress=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48">Mainnet USDC</a>:</p>
 <figure class="content-center">
     <img src="../img/portfolio/token-liquidity.png" alt="Token liquidity" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="892" height="588" />
     <figcaption class="caption">Token liquidity</figcaption>
@@ -196,20 +238,20 @@ After connecting your wallet, or entering a 0x address or ENS name, you are show
             
                 <nav id="retype-nextprev" class="print:hidden flex mt-14">
                     <div class="w-1/2">
-                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../fees/">
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">Welcome</span>
+                                <span class="block mt-1">Fees</span>
                             </span>
                         </a>
                     </div>
             
                     <div class="w-1/2">
-                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../sickle/">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../swap-and-bridge/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                <span class="block mt-1">Sickle</span>
+                                <span class="block mt-1">Swap &amp; Bridge</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>

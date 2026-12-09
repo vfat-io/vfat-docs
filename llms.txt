@@ -3,10 +3,15 @@
 > vfat.io is a portfolio management app
 
 - [vfat.io Documentation](https://docs.vfat.io/index.md): vfat.io Documentation
-- [Portfolio View](https://docs.vfat.io/portfolio.md): Main view After connecting your wallet, or entering a 0x address or ENS name, you are shown that wallet's positions on all chains. You can see the balance, current price and $ total for each position.
 - [Sickle](https://docs.vfat.io/sickle.md): Sickle is a smart contract wallet, deployed for each vfat.io user on each chain in order to manage their yield farming positions. It is similar to DSProxy.
 - [Yield View](https://docs.vfat.io/yield.md): Compare yield products across DeFi, enter and exit positions, compound your earnings in 1 click. All from one interface.
 - [Fee Structure](https://docs.vfat.io/fees.md): Depending on your choice of deposit or withdrawal method, there may be a charge, according to the table below:
+- [Portfolio View](https://docs.vfat.io/portfolio.md): vfat.io/portfolio displays all liquidity positions, farms, vaults, lending accounts, locks, and wallet tokens across supported EVM chains. Legacy /deposits and /positions links redirect here.
+- [Swap and Bridge](https://docs.vfat.io/swap-and-bridge.md): vfat.io/swap compares same-chain DEX swap routes and cross-chain bridge routes side by side.
+- [Moves and Batch Actions](https://docs.vfat.io/moves-and-batch.md): Portfolio supports migrating positions between pools, bringing wallet-held positions into your Sickle, and acting on groups of positions at once.
+- [Data Views](https://docs.vfat.io/data.md): The Data menu in the vfat.io navigation provides four public market-overview pages alongside Status.
+- [MCP Server](https://docs.vfat.io/mcp.md): vfat.io/mcp provides a public Model Context Protocol server so AI clients can query yield opportunities, inspect portfolios and PnL, fetch swap/bridge quotes, and prepare unsigned transactions directly.
+- [Support and Status](https://docs.vfat.io/support.md): You can open a support ticket directly from a failed transaction or action pane, or via Need help? in the help menu, footer, or vfat.io/support for general issues (missing or incorrect positions, failed or stuck transactions, swaps or bridges, automation, balances and prices, or wallet problems).
 - [Automation](https://docs.vfat.io/automation/index.md): Sickle enables three different forms of automation:
 - [APRs](https://docs.vfat.io/aprs.md): Reward APR is based on token rewards. These are emitted every second, so the calculated APR closely matches the expected returns.
 - [Audits](https://docs.vfat.io/audits.md): Published vfat and Sickle smart contract reviews by yAudit, in chronological order:
