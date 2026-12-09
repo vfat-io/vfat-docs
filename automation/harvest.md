@@ -1,29 +1,28 @@
+---
+label: Auto-Harvest
+order: 30
+---
+
 # Automatic Harvest
 
-Auto-Harvest automatically harvests your positions, currently each time the rewards are above the equivalent of $50.
+Auto-Harvest claims your position's rewards automatically once they are worth at least $50.
 
-There is a 1.2% auto-harvest fee on rewards, part of which is used to pay for gas costs (no further user input needed).
+There is a 1.2% auto-harvest fee on rewards. In default fee mode, the keeper checks that the automation portion of this fee (0.3% of rewards) covers network gas — meaning the effective threshold can be higher than $50 when gas is expensive. With a funded [Prepaid Gas Account](gas-account.md), eligible runs whose fees fall short pay metered gas from your prepaid balance instead (subject to your per-op cap and minimum charge interval); the $50 minimum and 1.2% fee still apply.
 
-The setting can be enabled in two places: 
+The setting can be enabled in two places:
 
-Firstly when opening a new position.
+1. When opening a new position:
 
 ![New Position](../img/automation/harvest-new-position.png)
 
-Secondly in the Harvest tab of any active position.
+2. In the position's automation settings (Harvest / Rewards):
 
 ![Harvest Tab](../img/automation/harvest-tab.png)
 
-You also have the option of converting the rewards to a token of your choice.
+You can keep the original reward tokens or convert them to a token of your choice:
 
 ![Convert Rewards](../img/automation/harvest-convert-rewards.png)
 
-It is enabled individually for each position. 
+Auto-Harvest is configured per position and requires chain-level Automation approval (plus action consent where supported). Chain-wide automation can be toggled off anytime in the Automation window.
 
-The general setting of Automation needs to be enabled as well, so this requires two transactions:
-a) Enable Automation
-b) Enable Auto-Harvest
-
-These can then be disabled in the general settings.
-
-Auto-Harvest and Auto-Compound are mutually exclusive, only one per each position can be enabled.
+Auto-Harvest and [Auto-Compound](compound.md) are mutually exclusive; only one can be enabled per position.

@@ -1,27 +1,28 @@
+---
+label: Auto-Compound
+order: 40
+---
+
 # Automatic Compound
 
-Auto-Compound automatically compounds your positions at the optimal frequency.
+Auto-Compound automatically reinvests a position's rewards at an estimated optimal frequency.
 
-This is calculated using a simulation that takes in the position size, the APR and the current gas cost. Different frequency numbers are tested (daily, twice  a day, etc.) until the best one is found. If the current rewards are higher than required by the frequency calculation, auto-compound is triggered. This simulation is done for every position each time the bot runs.
+On each run, the keeper estimates a reward threshold from position size, APR, and current gas cost, testing different intervals until it finds the highest net return. Once accrued rewards reach that threshold, auto-compound executes.
 
-There is a 1.8% auto-compound fee on rewards, part of which is used to pay for gas costs (no further user input needed).
+You can compound back into the same position or route rewards into another eligible position in your Sickle on the same chain (including eligible off-chain rewards such as Merkl).
 
-The setting can be enabled in two places: 
+There is a 1.8% auto-compound fee on rewards. In default fee mode, the keeper checks that the automation portion of this fee (0.9% of rewards) covers network gas before executing. With a funded [Prepaid Gas Account](gas-account.md), single-position auto-compound falls back to paying metered gas when fees fall short, while multi-compound (compounding into another position) debits your prepaid balance on every run (subject to your per-op cap and minimum charge interval); the 1.8% fee and reward threshold still apply.
 
-Firstly when opening a new position
+The setting can be enabled in two places:
+
+1. When opening a new position:
 
 ![New Position](../img/automation/compound-new-position.png)
 
-Secondly in the Compound tab of any active position.
+2. In the position's automation settings (Compound / Rewards):
 
 ![Compound Tab](../img/automation/compound-tab.png)
 
-It is enabled individually for each position. 
+Auto-Compound is configured per position and requires chain-level Automation approval (plus action consent where supported). Chain-wide automation can be toggled off anytime in the Automation window.
 
-The general setting of Automation needs to be enabled as well, so this requires two transactions:
-a) Enable Automation
-b) Enable Auto-Compound
-
-These can then be disabled in the general settings.
-
-Auto-Compound and Auto-Harvest are mutually exclusive, only one per each position can be enabled.
+Auto-Compound and [Auto-Harvest](harvest.md) are mutually exclusive; only one can be enabled per position.
