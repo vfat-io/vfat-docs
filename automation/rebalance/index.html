@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850141553800">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850145246046">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -12,7 +12,7 @@
     <!-- Primary Meta Tags -->
     <title>Automatic Rebalance</title>
     <meta name="title" content="Automatic Rebalance">
-    <meta name="description" content="When a concentrated liquidity (CL) position is out of range, it needs rebalancing. This is done by withdrawing the single token in the position (since">
+    <meta name="description" content="When a concentrated-liquidity (CL) position goes out of range, rebalancing withdraws the single remaining token, swaps part of it for the other token, and mints a new in-range position.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://docs.vfat.io/automation/rebalance/">
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://docs.vfat.io/automation/rebalance/">
     <meta property="og:title" content="Automatic Rebalance">
-    <meta property="og:description" content="When a concentrated liquidity (CL) position is out of range, it needs rebalancing. This is done by withdrawing the single token in the position (since">
+    <meta property="og:description" content="When a concentrated-liquidity (CL) position goes out of range, rebalancing withdraws the single remaining token, swaps part of it for the other token, and mints a new in-range position.">
     <meta property="og:image" content="https://docs.vfat.io/img/automation/rebalance-new-position.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://docs.vfat.io/automation/rebalance/">
     <meta name="twitter:title" content="Automatic Rebalance">
-    <meta name="twitter:description" content="When a concentrated liquidity (CL) position is out of range, it needs rebalancing. This is done by withdrawing the single token in the position (since">
+    <meta name="twitter:description" content="When a concentrated-liquidity (CL) position goes out of range, rebalancing withdraws the single remaining token, swaps part of it for the other token, and mints a new in-range position.">
     <meta name="twitter:image" content="https://docs.vfat.io/img/automation/rebalance-new-position.png">
     <meta name="twitter:image:alt" content="Automatic Rebalance">
 
@@ -43,11 +43,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.850141553800" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850145246046" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850141553800" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850141553800" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -157,80 +157,125 @@
 
                 <!-- Page content  -->
 <h1 id="automatic-rebalance">Automatic Rebalance</h1>
-<p>When a concentrated liquidity (CL) position is out of range, it needs rebalancing. This is done by withdrawing the single token in the position (since out-of-range positions are only comprised of one token), swapping an appropriate amount of it for the other token, and then creating a new CL position in-range.</p>
-<p>Auto-Rebalance does this by monitoring all out-of-range positions in a loop. When one is found, we retrieve quotes for swaps from all supported aggregators, then simulate the transaction using the best one. If it results in less dust (leftover tokens), slippage and price impact than the user has specified, the rebalance takes place, otherwise the attempt is repeated in the next loop.</p>
-<p>Auto-Rebalance does not take place if the protocol fees would be less than the gas cost. Depending on the chain this could mean the position needs to be larger than $1,000 (L2s) or $10,000 (Ethereum).</p>
-<p>The new position will use the same width as the previous one, and it will maintain its ratio of tick spaces below to tick spaces above. For example a -1% +3% width position (-100 ticks, +300 ticks from active tick space), will remain -1% +3% after rebalancing.</p>
-<p>Auto-Rebalance will automatically be activated for the new position as well, using the same settings as the last position.</p>
-<p>Enabling Auto-Rebalance can be done in two places.</p>
+<p>When a concentrated-liquidity (CL) position goes out of range, rebalancing withdraws the single remaining token, swaps part of it for the other token, and mints a new in-range position.</p>
+<p>Auto-Rebalance monitors out-of-range positions in a loop. When trigger conditions are met, the keeper requests quotes across supported aggregators and simulates the transaction. If the simulated dust, slippage, and price impact are within your configured limits, the rebalance executes; otherwise it retries on the next loop.</p>
+<p>In default fee mode, auto-rebalance runs only when the protocol rebalance fee covers the estimated gas cost (including L1 data fees on rollups). The minimum position size therefore varies with live gas prices and the rebalance fee rate for the pool&#x27;s fee tier (<code translate="no" v-pre>0.01%</code>, <code translate="no" v-pre>0.03%</code>, or <code translate="no" v-pre>0.05%</code>; Liquidity Book positions use a bin-step rate); the app displays the current estimate in the deposit and position forms. Funding a <a href="../gas-account/">Prepaid Gas Account</a> removes this fee-coverage gate so eligible rebalances pay metered gas from your prepaid balance instead of being skipped.</p>
+<p>By default, the replacement position keeps the same width and the same ratio of tick spaces below to tick spaces above the active tick (for example, -100 / +300 ticks remains -100 / +300 after rebalancing). Auto-Rebalance settings migrate automatically onto the replacement position.</p>
+<p>Enabling Auto-Rebalance can be done in two places:</p>
 <ol>
-<li>
-<p>When Opening a new position</p>
-<p><img src="../../img/automation/rebalance-new-position.png" alt="New Position" class="max-w-full h-auto" width="498" height="190" /></p>
-</li>
-<li>
-<p>in the Rebalance tab in an active CL position (whether in range or not).</p>
-<p><img src="../../img/automation/rebalance-tab.png" alt="Rebalance Tab" class="max-w-full h-auto" width="471" height="811" /></p>
-</li>
+<li>When opening a new position:</li>
 </ol>
+<figure class="content-center">
+    <img src="../../img/automation/rebalance-new-position.png" alt="New Position" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="498" height="190" />
+    <figcaption class="caption">New Position</figcaption>
+</figure>
+<ol start="2">
+<li>In the Rebalance / Automation settings of an active CL position (whether in range or out of range):</li>
+</ol>
+<figure class="content-center">
+    <img src="../../img/automation/rebalance-tab.png" alt="Rebalance Tab" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="471" height="811" />
+    <figcaption class="caption">Rebalance Tab</figcaption>
+</figure>
 <h2 id="required-configuration">Required Configuration</h2>
 <h3 id="rewards">Rewards</h3>
 <figure class="content-center">
     <img src="../../img/automation/rebalance-rewards.png" alt="Rewards" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="450" height="224" />
     <figcaption class="caption">Rewards</figcaption>
 </figure>
-<p>There are two ways to handle the rewards that a position has accumulated before it went out of range, they can be either compounded back into the position or harvested out to the user&#x27;s wallet. Optionally when harvesting it can be converted to a different token. Reward handling during auto-rebalance carries the automated harvest fee (1.2% of rewards; see <a href="../../fees/">Fees</a>).</p>
-<h3 id="dust---slippage---price-impact">Dust - Slippage - Price Impact</h3>
+<p>Accumulated rewards can be compounded into the new position or harvested to your wallet (kept as-is or converted to a chosen token). Reward handling during auto-rebalance carries the 1.2% automated harvest fee on top of the position rebalance fee (see <a href="../../fees/">Fees</a>).</p>
+<h3 id="dust-slippage-price-impact-and-delay">Dust, Slippage, Price Impact, and Delay</h3>
 <figure class="content-center">
     <img src="../../img/automation/rebalance-dust-slippage-impact.png" alt="Dust-Slippage-Impact" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="447" height="224" />
     <figcaption class="caption">Dust-Slippage-Impact</figcaption>
 </figure>
-<h3 id="dust">Dust</h3>
-<p>When rebalancing, the best effort is made to use the same amount of each token as the previous position. However due to slippage and rounding errors this is not always possible. The difference is the dust. Dust is not lost, it is sent back to the user&#x27;s wallet at the end of the rebalance. In order to avoid dwindling position sizes, you can choose a maximum % of dust allowed, the default being 1%. If the dust is higher than that, the rebalance will fail and be tried again in the next loop.</p>
-<h3 id="slippage">Slippage</h3>
-<p>Slippage is the % difference between the expected price and the price at the time of the swap. For example if the expected price is 3000 and the price at the time of the swap is 3015, the slippage is 0.5%. This happens when the price of the asset moves between the time the quote is generated and the time the swap is executed. If the price moves more than the slippage value, the rebalance will fail and be tried again in the next loop.</p>
-<h3 id="price-impact">Price Impact</h3>
-<p>Price impact is the % difference in price between the asset being sold and the asset being bought. This is estimated by the aggregator used for the swap. If the price impact is higher than the value set, the rebalance will fail and be tried again in the next loop.</p>
+<h4 id="dust">Dust</h4>
+<p>Due to swap rounding and price movement, a small portion of tokens may be left over after minting the new position. Dust is not lost — it is returned to your wallet. Set the maximum percentage of dust allowed (default <code translate="no" v-pre>1%</code>). If simulated dust exceeds this limit, the keeper skips the attempt and retries later.</p>
+<h4 id="slippage">Slippage</h4>
+<p>Slippage is the percentage difference between expected price and execution price on the swap (for example, expected 3000 vs executed 3015 is <code translate="no" v-pre>0.5%</code>). If price moves beyond your limit, the rebalance reverts or is skipped and retried.</p>
+<h4 id="price-impact">Price Impact</h4>
+<p>Price impact is the estimated price difference between the token sold and token bought for the swap size. If the quoted price impact exceeds your limit, the keeper skips the attempt and retries later.</p>
+<h4 id="rebalance-delay-delaymin">Rebalance Delay (<code translate="no" v-pre>delayMin</code>)</h4>
+<p>Rebalance delay sets how many continuously observed minutes (<code translate="no" v-pre>0</code> to <code translate="no" v-pre>255</code>; UI presets <code translate="no" v-pre>0</code>, <code translate="no" v-pre>1</code>, <code translate="no" v-pre>5</code>, <code translate="no" v-pre>15</code>, <code translate="no" v-pre>60</code>, default <code translate="no" v-pre>0</code>) the pool price must remain outside your rebalance range (including any configured buffer) before the keeper executes a rebalance. If price returns inside range before the timer finishes, the timer resets. Setting <code translate="no" v-pre>0</code> adds no wait.</p>
 <h2 id="advanced-configuration">Advanced Configuration</h2>
-<p>Further to the above there are two advanced configuration options. These are optional, and they are used to create a custom range in which Auto-Rebalance should take place. The default setting, when not using advanced configuration, is to always attempt to rebalance when the position is out of range.</p>
+<p>Without advanced settings, auto-rebalance triggers whenever the position is out of range.</p>
 <h3 id="buffer">Buffer</h3>
 <figure class="content-center">
     <img src="../../img/automation/rebalance-buffer-positive.png" alt="PositiveBuffer" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="446" height="196" />
     <figcaption class="caption">PositiveBuffer</figcaption>
 </figure>
-<p>This adds a buffer on either side of the position range, in which rebalancing should not take place. For example if a user&#x27;s position is in the 3000-3300 range, a buffer of 1% on the lower side will mean that rebalance will not take place when the price is between 2970 and 3000. While the price is in that buffer the position will remain as is.</p>
-<p>Similarly in that example a buffer of 1% on the upper side will mean that rebalance will not take place between 3300 and 3333.</p>
-<p>Buffer settings are relative, so a buffer of 1%, 1% will remain so when a position is rebalanced (1% below the new lower end, 1% above the new upper end).</p>
-<p>Negative buffers are also allowed.</p>
+<p>A positive buffer adds a margin outside the position range where rebalancing is held off. For a 3000–3300 position, a <code translate="no" v-pre>1%</code> lower buffer holds off rebalancing between 2970 and 3000, and a <code translate="no" v-pre>1%</code> upper buffer holds off between 3300 and 3333. Buffers are relative and stay proportional after each rebalance.</p>
+<p>Negative buffers are also allowed:</p>
 <figure class="content-center">
     <img src="../../img/automation/rebalance-buffer-negative.png" alt="Negative Buffer" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="428" height="192" />
     <figcaption class="caption">Negative Buffer</figcaption>
 </figure>
-<p>A buffer of -1% on the lower side in the example above would mean that the rebalance would not take place when the price is between 3030 and 3300, but it will take place when the price is below 3030, while the position might still be in range.</p>
-<p>Similarly a buffer of -1% on the upper side would mean that the rebalance would not take place when the price is between 3000 and 3267, but it will take place when the price is above 3267, while the position might still be in range.</p>
-<h3 id="stop-loss">Stop Loss</h3>
+<p>A <code translate="no" v-pre>-1%</code> lower buffer on a 3000–3300 position triggers rebalancing below 3030 (while still in range), and a <code translate="no" v-pre>-1%</code> upper buffer triggers above 3267.</p>
+<h3 id="cutoff-stop-loss">Cutoff (Stop Loss)</h3>
 <figure class="content-center">
     <img src="../../img/automation/rebalance-stop-loss.png" alt="Stop Loss" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="454" height="207" />
     <figcaption class="caption">Stop Loss</figcaption>
 </figure>
-<p>Stop loss indicates fixed prices, below or above which rebalance stops taking place. Continuing the previous example, a stop loss value of 2700 on the lower side will mean that automatic rebalancing will stop completely if the price drops below 2700.</p>
-<p>The same mechanism on the upper side if setting a stop loss of 3600 would disable all automatic rebalancing once the price goes above 3600.</p>
-<p>Stop loss settings are absolute, so a stop loss setting of 2700, 3600 will remain the same when a position is rebalanced.</p>
-<p>Stop loss values are defined in tick prices, so e.g. when entering 2500 it might be converted to the nearest available tick (see screenshot).</p>
-<p>The position remains as is, stop loss does not trigger an exit.</p>
-<h3 id="advanced-settings-example">Advanced Settings Example</h3>
-<p>Putting all advanced settings together, for the example position of 3000-3300, creates two ranges on either side of the user&#x27;s position where automatic rebalance will take place:</p>
+<p>Cutoff (stop loss) sets fixed absolute prices below or above which auto-rebalance stops running (for example, 2700 lower and 3600 upper). Cutoffs stay fixed across rebalances and snap to the nearest valid tick. Crossing a cutoff pauses rebalancing without closing the position; if you want the position closed automatically at a price level, use <a href="../exit/">Auto-Exit</a>.</p>
+<h3 id="combined-example">Combined Example</h3>
+<p>For a 3000–3300 position with <code translate="no" v-pre>1%</code> buffers and cutoffs at 2700 and 3600:</p>
 <ul>
-<li>2700-2970 and 3333-3600</li>
+<li>Rebalance triggers in <code translate="no" v-pre>2700–2970</code> and <code translate="no" v-pre>3333–3600</code> (after any configured delay).</li>
+<li>Rebalance does not run in <code translate="no" v-pre>0–2700</code>, <code translate="no" v-pre>2970–3000</code>, <code translate="no" v-pre>3300–3333</code>, or <code translate="no" v-pre>3600+</code>.</li>
 </ul>
-<p>As well as four ranges where automatic rebalance will not take place:</p>
-<ul>
-<li>0-2700</li>
-<li>2970-3000</li>
-<li>3300-3333</li>
-<li>3600-infinite</li>
-</ul>
-<p>The advanced settings are entirely optional; the default behaviour when not setting a buffer and stop loss would be to rebalance whenever the position is out of range.</p>
+<h2 id="on-chain-vs-keeper-enforcement">On-Chain vs Keeper Enforcement</h2>
+<p><code translate="no" v-pre>NftSettingsRegistry</code> stores all rebalance settings on-chain, but not every field is checked by the smart contracts at execution time:</p>
+<retype-table copy-text="| Check | Where enforced | Notes |
+| --- | --- | --- |
+| Authorization, consent, and position opt-in | On-chain (`Automation`, `NftSettingsRegistry`) | Requires automator permission, owner consent, and `autoRebalance == true` |
+| Trigger ticks and buffers (`bufferTicksBelow`, `bufferTicksAbove`) | On-chain (`NftSettingsRegistry.validateRebalanceFor`) | Reverts if current pool tick is still inside the buffered range |
+| Cutoff ticks (`cutoffTickLow`, `cutoffTickHigh`) | On-chain (`NftSettingsRegistry.validateRebalanceFor`) | Reverts if current pool tick is at or outside the cutoff ticks |
+| Position drain, destination pool, and shift range geometry | On-chain (`NftFarmStrategy`, `ShiftMath`) | Replacement must drain the old position, stay on the pinned pool, and match exact shift ticks in shift mode |
+| Prepaid gas cap, balance, and cadence | On-chain (`GasAccount`) | Cadence is checked pre-call where required; cap and balance are checked in `GasAccount.charge` after the strategy call, reverting the operation if exceeded |
+| `dustBP`, `slippageBP`, `priceImpactBP`, `delayMin` | Off-chain (keeper) | Stored on-chain as advisory policy and migrated across rebalances, but not read by execution contracts; swap and mint minimums come from keeper-supplied calldata |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Check</th>
+<th>Where enforced</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authorization, consent, and position opt-in</td>
+<td>On-chain (<code translate="no" v-pre>Automation</code>, <code translate="no" v-pre>NftSettingsRegistry</code>)</td>
+<td>Requires automator permission, owner consent, and <code translate="no" v-pre>autoRebalance == true</code></td>
+</tr>
+<tr>
+<td>Trigger ticks and buffers (<code translate="no" v-pre>bufferTicksBelow</code>, <code translate="no" v-pre>bufferTicksAbove</code>)</td>
+<td>On-chain (<code translate="no" v-pre>NftSettingsRegistry.validateRebalanceFor</code>)</td>
+<td>Reverts if current pool tick is still inside the buffered range</td>
+</tr>
+<tr>
+<td>Cutoff ticks (<code translate="no" v-pre>cutoffTickLow</code>, <code translate="no" v-pre>cutoffTickHigh</code>)</td>
+<td>On-chain (<code translate="no" v-pre>NftSettingsRegistry.validateRebalanceFor</code>)</td>
+<td>Reverts if current pool tick is at or outside the cutoff ticks</td>
+</tr>
+<tr>
+<td>Position drain, destination pool, and shift range geometry</td>
+<td>On-chain (<code translate="no" v-pre>NftFarmStrategy</code>, <code translate="no" v-pre>ShiftMath</code>)</td>
+<td>Replacement must drain the old position, stay on the pinned pool, and match exact shift ticks in shift mode</td>
+</tr>
+<tr>
+<td>Prepaid gas cap, balance, and cadence</td>
+<td>On-chain (<code translate="no" v-pre>GasAccount</code>)</td>
+<td>Cadence is checked pre-call where required; cap and balance are checked in <code translate="no" v-pre>GasAccount.charge</code> after the strategy call, reverting the operation if exceeded</td>
+</tr>
+<tr>
+<td><code translate="no" v-pre>dustBP</code>, <code translate="no" v-pre>slippageBP</code>, <code translate="no" v-pre>priceImpactBP</code>, <code translate="no" v-pre>delayMin</code></td>
+<td>Off-chain (keeper)</td>
+<td>Stored on-chain as advisory policy and migrated across rebalances, but not read by execution contracts; swap and mint minimums come from keeper-supplied calldata</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
 
                 
                 <!-- Required only on API pages -->
@@ -240,20 +285,20 @@
             
                 <nav id="retype-nextprev" class="print:hidden flex mt-14">
                     <div class="w-1/2">
-                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../automation/harvest/">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../automation/">
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">Automatic Harvest</span>
+                                <span class="block mt-1">Automation</span>
                             </span>
                         </a>
                     </div>
             
                     <div class="w-1/2">
-                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../aprs/">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../automation/compound/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                <span class="block mt-1">AP​Rs</span>
+                                <span class="block mt-1">Auto-​Compound</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>
@@ -297,6 +342,6 @@
 
     <div id="retype-overlay-target"></div>
 
-        <script data-cfasync="false">window.__DOCS__ = { "title": "Automatic Rebalance", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/automation/rebalance.md" }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Auto-Rebalance", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/automation/rebalance.md" }</script>
 </body>
 </html>

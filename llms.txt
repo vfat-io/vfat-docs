@@ -3,21 +3,23 @@
 > vfat.io is a portfolio management app
 
 - [vfat.io Documentation](https://docs.vfat.io/index.md): vfat.io Documentation
-- [Sickle](https://docs.vfat.io/sickle.md): Sickle is a smart contract wallet, deployed for each vfat.io user on each chain in order to manage their yield farming positions. It is similar to DSProxy.
-- [Yield View](https://docs.vfat.io/yield.md): Compare yield products across DeFi, enter and exit positions, compound your earnings in 1 click. All from one interface.
-- [Fee Structure](https://docs.vfat.io/fees.md): Depending on your choice of deposit or withdrawal method, there may be a charge, according to the table below:
+- [Yield](https://docs.vfat.io/yield.md): vfat.io/yield lists liquidity pools and farms across supported EVM chains and DeFi protocols. See vfat.io/protocols for the current list of supported protocols and chains.
 - [Portfolio View](https://docs.vfat.io/portfolio.md): vfat.io/portfolio displays all liquidity positions, farms, vaults, lending accounts, locks, and wallet tokens across supported EVM chains. Legacy /deposits and /positions links redirect here.
 - [Swap and Bridge](https://docs.vfat.io/swap-and-bridge.md): vfat.io/swap compares same-chain DEX swap routes and cross-chain bridge routes side by side.
+- [Automation](https://docs.vfat.io/automation/index.md): Sickle supports four forms of automation:
 - [Moves and Batch Actions](https://docs.vfat.io/moves-and-batch.md): Portfolio supports migrating positions between pools, bringing wallet-held positions into your Sickle, and acting on groups of positions at once.
 - [Data Views](https://docs.vfat.io/data.md): The Data menu in the vfat.io navigation provides four public market-overview pages alongside Status.
 - [MCP Server](https://docs.vfat.io/mcp.md): vfat.io/mcp provides a public Model Context Protocol server so AI clients can query yield opportunities, inspect portfolios and PnL, fetch swap/bridge quotes, and prepare unsigned transactions directly.
+- [Sickle](https://docs.vfat.io/sickle.md): Sickle is a self-custodied smart contract wallet (similar to DSProxy) deployed for each vfat.io user per chain to hold and manage yield positions. In the app UI it is shown as your vfat account; block explorers and audit reports use the contract name Sickle.
+- [Fee Structure](https://docs.vfat.io/fees.md): Standard vfat strategy fees are listed below. Network gas, underlying DEX swap fees, bridge protocol/messaging fees, and token transfer taxes are separate.
+- [APRs](https://docs.vfat.io/aprs.md): The APR displayed for a deposit option combines its available reward and swap-fee components.
 - [Support and Status](https://docs.vfat.io/support.md): You can open a support ticket directly from a failed transaction or action pane, or via Need help? in the help menu, footer, or vfat.io/support for general issues (missing or incorrect positions, failed or stuck transactions, swaps or bridges, automation, balances and prices, or wallet problems).
-- [Automation](https://docs.vfat.io/automation/index.md): Sickle enables three different forms of automation:
-- [APRs](https://docs.vfat.io/aprs.md): Reward APR is based on token rewards. These are emitted every second, so the calculated APR closely matches the expected returns.
 - [Audits](https://docs.vfat.io/audits.md): Published vfat and Sickle smart contract reviews by yAudit, in chronological order:
 
 ## Automation
 
-- [Automatic Compound](https://docs.vfat.io/automation/compound.md): Auto-Compound automatically compounds your positions at the optimal frequency.
-- [Automatic Harvest](https://docs.vfat.io/automation/harvest.md): Auto-Harvest automatically harvests your positions, currently each time the rewards are above the equivalent of $50.
-- [Automatic Rebalance](https://docs.vfat.io/automation/rebalance.md): When a concentrated liquidity (CL) position is out of range, it needs rebalancing. This is done by withdrawing the single token in the position (since
+- [Automatic Rebalance](https://docs.vfat.io/automation/rebalance.md): When a concentrated-liquidity (CL) position goes out of range, rebalancing withdraws the single remaining token, swaps part of it for the other token, and mints a new in-range position.
+- [Automatic Compound](https://docs.vfat.io/automation/compound.md): Auto-Compound automatically reinvests a position's rewards at an estimated optimal frequency.
+- [Automatic Harvest](https://docs.vfat.io/automation/harvest.md): Auto-Harvest claims your position's rewards automatically once they are worth at least $50.
+- [Automatic Exit](https://docs.vfat.io/automation/exit.md): Auto-Exit closes a position automatically once the pool crosses a configured exit trigger, acting as an automated stop-loss or take-profit.
+- [Prepaid Gas Account](https://docs.vfat.io/automation/gas-account.md): GasAccount (shown as Automation gas in the app's Automation window; deployed as TempoGasAccount on Tempo) is a standalone per-chain contract that holds a prepaid gas balance for your Sickle.

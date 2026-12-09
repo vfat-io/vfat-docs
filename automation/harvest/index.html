@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850141553800">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850145246046">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -12,7 +12,7 @@
     <!-- Primary Meta Tags -->
     <title>Automatic Harvest</title>
     <meta name="title" content="Automatic Harvest">
-    <meta name="description" content="Auto-Harvest automatically harvests your positions, currently each time the rewards are above the equivalent of $50.">
+    <meta name="description" content="Auto-Harvest claims your position's rewards automatically once they are worth at least $50.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://docs.vfat.io/automation/harvest/">
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://docs.vfat.io/automation/harvest/">
     <meta property="og:title" content="Automatic Harvest">
-    <meta property="og:description" content="Auto-Harvest automatically harvests your positions, currently each time the rewards are above the equivalent of $50.">
+    <meta property="og:description" content="Auto-Harvest claims your position's rewards automatically once they are worth at least $50.">
     <meta property="og:image" content="https://docs.vfat.io/img/automation/harvest-new-position.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://docs.vfat.io/automation/harvest/">
     <meta name="twitter:title" content="Automatic Harvest">
-    <meta name="twitter:description" content="Auto-Harvest automatically harvests your positions, currently each time the rewards are above the equivalent of $50.">
+    <meta name="twitter:description" content="Auto-Harvest claims your position's rewards automatically once they are worth at least $50.">
     <meta name="twitter:image" content="https://docs.vfat.io/img/automation/harvest-new-position.png">
     <meta name="twitter:image:alt" content="Automatic Harvest">
 
@@ -43,11 +43,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.850141553800" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850145246046" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850141553800" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850141553800" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -157,32 +157,30 @@
 
                 <!-- Page content  -->
 <h1 id="automatic-harvest">Automatic Harvest</h1>
-<p>Auto-Harvest automatically harvests your positions, currently each time the rewards are above the equivalent of $50.</p>
-<p>There is a 1.2% auto-harvest fee on rewards, part of which is used to pay for gas costs (no further user input needed).</p>
+<p>Auto-Harvest claims your position&#x27;s rewards automatically once they are worth at least $50.</p>
+<p>There is a 1.2% auto-harvest fee on rewards. In default fee mode, the keeper checks that the automation portion of this fee (0.3% of rewards) covers network gas — meaning the effective threshold can be higher than $50 when gas is expensive. With a funded <a href="../gas-account/">Prepaid Gas Account</a>, eligible runs whose fees fall short pay metered gas from your prepaid balance instead (subject to your per-op cap and minimum charge interval); the $50 minimum and 1.2% fee still apply.</p>
 <p>The setting can be enabled in two places:</p>
-<p>Firstly when opening a new position.</p>
+<ol>
+<li>When opening a new position:</li>
+</ol>
 <figure class="content-center">
     <img src="../../img/automation/harvest-new-position.png" alt="New Position" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="498" height="328" />
     <figcaption class="caption">New Position</figcaption>
 </figure>
-<p>Secondly in the Harvest tab of any active position.</p>
+<ol start="2">
+<li>In the position&#x27;s automation settings (Harvest / Rewards):</li>
+</ol>
 <figure class="content-center">
     <img src="../../img/automation/harvest-tab.png" alt="Harvest Tab" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="494" height="348" />
     <figcaption class="caption">Harvest Tab</figcaption>
 </figure>
-<p>You also have the option of converting the rewards to a token of your choice.</p>
+<p>You can keep the original reward tokens or convert them to a token of your choice:</p>
 <figure class="content-center">
     <img src="../../img/automation/harvest-convert-rewards.png" alt="Convert Rewards" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="495" height="269" />
     <figcaption class="caption">Convert Rewards</figcaption>
 </figure>
-<p>It is enabled individually for each position.</p>
-<p>The general setting of Automation needs to be enabled as well, so this requires two transactions:</p>
-<ol type="a" start="1">
-<li>Enable Automation</li>
-<li>Enable Auto-Harvest</li>
-</ol>
-<p>These can then be disabled in the general settings.</p>
-<p>Auto-Harvest and Auto-Compound are mutually exclusive, only one per each position can be enabled.</p>
+<p>Auto-Harvest is configured per position and requires chain-level Automation approval (plus action consent where supported). Chain-wide automation can be toggled off anytime in the Automation window.</p>
+<p>Auto-Harvest and <a href="../compound/">Auto-Compound</a> are mutually exclusive; only one can be enabled per position.</p>
 
                 
                 <!-- Required only on API pages -->
@@ -196,16 +194,16 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">Automatic Compound</span>
+                                <span class="block mt-1">Auto-​Compound</span>
                             </span>
                         </a>
                     </div>
             
                     <div class="w-1/2">
-                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../automation/rebalance/">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../automation/exit/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                <span class="block mt-1">Automatic Rebalance</span>
+                                <span class="block mt-1">Auto-​Exit</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>
@@ -249,6 +247,6 @@
 
     <div id="retype-overlay-target"></div>
 
-        <script data-cfasync="false">window.__DOCS__ = { "title": "Automatic Harvest", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/automation/harvest.md" }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Auto-Harvest", level: 2, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/automation/harvest.md" }</script>
 </body>
 </html>

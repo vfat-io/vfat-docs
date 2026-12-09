@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850141553800">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850145246046">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -12,7 +12,7 @@
     <!-- Primary Meta Tags -->
     <title>Automation</title>
     <meta name="title" content="Automation">
-    <meta name="description" content="Sickle enables three different forms of automation:">
+    <meta name="description" content="Sickle supports four forms of automation:">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://docs.vfat.io/automation/">
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://docs.vfat.io/automation/">
     <meta property="og:title" content="Automation">
-    <meta property="og:description" content="Sickle enables three different forms of automation:">
+    <meta property="og:description" content="Sickle supports four forms of automation:">
     <meta property="og:site_name" content="vfat.io">
     <meta property="og:locale" content="en_US">
 
@@ -30,18 +30,18 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://docs.vfat.io/automation/">
     <meta name="twitter:title" content="Automation">
-    <meta name="twitter:description" content="Sickle enables three different forms of automation:">
+    <meta name="twitter:description" content="Sickle supports four forms of automation:">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://docs.vfat.io/automation/index.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../resources/css/retype.css?v=4.6.0.850141553800" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.850145246046" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850141553800" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850141553800" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -151,11 +151,22 @@
 
                 <!-- Page content  -->
 <h1 id="automation">Automation</h1>
-<p>Sickle enables three different forms of automation:</p>
-<p><a href="harvest/">Auto-Harvest</a> automatically harvests earnings and optionally converts them to a different token.</p>
-<p><a href="compound/">Auto-Compound</a> automatically compounds earnings into each position.</p>
-<p><a href="rebalance/">Auto-Rebalance</a> automatically rebalances a concentrated liquidity position once it is out of range.</p>
-<p>In order to use one of these, Automation first needs to be enabled on that chain (allowing our Automation contract to call these functions on behalf of your Sickle). For more information on how to enable each one please see their dedicated documents.</p>
+<p>Sickle supports four forms of automation:</p>
+<ul>
+<li><a href="harvest/">Auto-Harvest</a>: claims rewards once they pass the minimum threshold and sends them to your wallet, optionally converted to one token.</li>
+<li><a href="compound/">Auto-Compound</a>: reinvests rewards into the same position or another position on the same chain at an estimated optimal frequency.</li>
+<li><a href="rebalance/">Auto-Rebalance</a>: moves a concentrated-liquidity position into a new range once its trigger and delay conditions are met.</li>
+<li><a href="exit/">Auto-Exit</a>: closes a position when the pool price crosses a lower or upper trigger you set.</li>
+</ul>
+<h3 id="enabling-automation">Enabling Automation</h3>
+<p>Two approvals are required on each chain:</p>
+<ol>
+<li>Enable Automation on the chain (authorizing vfat&#x27;s <code translate="no" v-pre>Automation</code> contract to act on your Sickle, plus per-action consent where supported).</li>
+<li>Save per-position rules when opening a position or from its automation settings in <a href="../portfolio/">Portfolio</a>.</li>
+</ol>
+<p>Auto-Harvest and Auto-Compound are mutually exclusive per position (configured under <strong>Rewards</strong> in the UI).</p>
+<h3 id="how-gas-is-paid">How Gas Is Paid</h3>
+<p>By default, automation runs in fee mode: the keeper pays network gas out of protocol fees and skips runs whose fees do not cover gas. Funding a <a href="gas-account/">Prepaid Gas Account</a> lets regular single-position runs fall back to prepaid gas when fees fall short (while multi-compound, Liquidity Book, Ekubo, and Metric automation debit an enabled Gas Account on every run). Strategy fees still apply; see <a href="../fees/">Fees</a>.</p>
 
                 
                 <!-- Required only on API pages -->
@@ -165,20 +176,20 @@
             
                 <nav id="retype-nextprev" class="print:hidden flex mt-14">
                     <div class="w-1/2">
-                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../support/">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../swap-and-bridge/">
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">Support &amp; Status</span>
+                                <span class="block mt-1">Swap &amp; Bridge</span>
                             </span>
                         </a>
                     </div>
             
                     <div class="w-1/2">
-                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../automation/compound/">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../automation/rebalance/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                <span class="block mt-1">Automatic Compound</span>
+                                <span class="block mt-1">Auto-​Rebalance</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>

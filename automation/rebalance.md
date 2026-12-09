@@ -1,24 +1,22 @@
 # Automatic Rebalance
 
-When a concentrated liquidity (CL) position is out of range, it needs rebalancing. This is done by withdrawing the single token in the position (since out-of-range positions are only comprised of one token), swapping an appropriate amount of it for the other token, and then creating a new CL position in-range.
+When a concentrated-liquidity (CL) position goes out of range, rebalancing withdraws the single remaining token, swaps part of it for the other token, and mints a new in-range position.
 
-Auto-Rebalance does this by monitoring all out-of-range positions in a loop. When one is found, we retrieve quotes for swaps from all supported aggregators, then simulate the transaction using the best one. If it results in less dust (leftover tokens), slippage and price impact than the user has specified, the rebalance takes place, otherwise the attempt is repeated in the next loop.
+Auto-Rebalance monitors out-of-range positions in a loop. When trigger conditions are met, the keeper requests quotes across supported aggregators and simulates the transaction. If the simulated dust, slippage, and price impact are within your configured limits, the rebalance executes; otherwise it retries on the next loop.
 
-Auto-Rebalance does not take place if the protocol fees would be less than the gas cost. Depending on the chain this could mean the position needs to be larger than $1,000 (L2s) or $10,000 (Ethereum).
+In default fee mode, auto-rebalance runs only when the protocol rebalance fee covers the estimated gas cost (including L1 data fees on rollups). The minimum position size therefore varies with live gas prices and the rebalance fee rate for the pool's fee tier (`0.01%`, `0.03%`, or `0.05%`; Liquidity Book positions use a bin-step rate); the app displays the current estimate in the deposit and position forms. Funding a [Prepaid Gas Account](gas-account.md) removes this fee-coverage gate so eligible rebalances pay metered gas from your prepaid balance instead of being skipped.
 
-The new position will use the same width as the previous one, and it will maintain its ratio of tick spaces below to tick spaces above. For example a -1% +3% width position (-100 ticks, +300 ticks from active tick space), will remain -1% +3% after rebalancing.
+By default, the replacement position keeps the same width and the same ratio of tick spaces below to tick spaces above the active tick (for example, -100 / +300 ticks remains -100 / +300 after rebalancing). Auto-Rebalance settings migrate automatically onto the replacement position.
 
-Auto-Rebalance will automatically be activated for the new position as well, using the same settings as the last position.
+Enabling Auto-Rebalance can be done in two places:
 
-Enabling Auto-Rebalance can be done in two places.
+1. When opening a new position:
 
-1) When Opening a new position
+![New Position](../img/automation/rebalance-new-position.png)
 
-    ![New Position](../img/automation/rebalance-new-position.png)
+2. In the Rebalance / Automation settings of an active CL position (whether in range or out of range):
 
-2) in the Rebalance tab in an active CL position (whether in range or not).
-
-    ![Rebalance Tab](../img/automation/rebalance-tab.png)
+![Rebalance Tab](../img/automation/rebalance-tab.png)
 
 ## Required Configuration
 
@@ -26,71 +24,66 @@ Enabling Auto-Rebalance can be done in two places.
 
 ![Rewards](../img/automation/rebalance-rewards.png)
 
-There are two ways to handle the rewards that a position has accumulated before it went out of range, they can be either compounded back into the position or harvested out to the user's wallet. Optionally when harvesting it can be converted to a different token. Reward handling during auto-rebalance carries the automated harvest fee (1.2% of rewards; see [Fees](../fees.md)).
+Accumulated rewards can be compounded into the new position or harvested to your wallet (kept as-is or converted to a chosen token). Reward handling during auto-rebalance carries the 1.2% automated harvest fee on top of the position rebalance fee (see [Fees](../fees.md)).
 
-### Dust - Slippage - Price Impact
+### Dust, Slippage, Price Impact, and Delay
 
 ![Dust-Slippage-Impact](../img/automation/rebalance-dust-slippage-impact.png)
 
-### Dust
+#### Dust
 
-When rebalancing, the best effort is made to use the same amount of each token as the previous position. However due to slippage and rounding errors this is not always possible. The difference is the dust. Dust is not lost, it is sent back to the user's wallet at the end of the rebalance. In order to avoid dwindling position sizes, you can choose a maximum % of dust allowed, the default being 1%. If the dust is higher than that, the rebalance will fail and be tried again in the next loop.
+Due to swap rounding and price movement, a small portion of tokens may be left over after minting the new position. Dust is not lost — it is returned to your wallet. Set the maximum percentage of dust allowed (default `1%`). If simulated dust exceeds this limit, the keeper skips the attempt and retries later.
 
-### Slippage
+#### Slippage
 
-Slippage is the % difference between the expected price and the price at the time of the swap. For example if the expected price is 3000 and the price at the time of the swap is 3015, the slippage is 0.5%. This happens when the price of the asset moves between the time the quote is generated and the time the swap is executed. If the price moves more than the slippage value, the rebalance will fail and be tried again in the next loop.
+Slippage is the percentage difference between expected price and execution price on the swap (for example, expected 3000 vs executed 3015 is `0.5%`). If price moves beyond your limit, the rebalance reverts or is skipped and retried.
 
-### Price Impact
+#### Price Impact
 
-Price impact is the % difference in price between the asset being sold and the asset being bought. This is estimated by the aggregator used for the swap. If the price impact is higher than the value set, the rebalance will fail and be tried again in the next loop.
+Price impact is the estimated price difference between the token sold and token bought for the swap size. If the quoted price impact exceeds your limit, the keeper skips the attempt and retries later.
+
+#### Rebalance Delay (`delayMin`)
+
+Rebalance delay sets how many continuously observed minutes (`0` to `255`; UI presets `0`, `1`, `5`, `15`, `60`, default `0`) the pool price must remain outside your rebalance range (including any configured buffer) before the keeper executes a rebalance. If price returns inside range before the timer finishes, the timer resets. Setting `0` adds no wait.
 
 ## Advanced Configuration
 
-Further to the above there are two advanced configuration options. These are optional, and they are used to create a custom range in which Auto-Rebalance should take place. The default setting, when not using advanced configuration, is to always attempt to rebalance when the position is out of range.
+Without advanced settings, auto-rebalance triggers whenever the position is out of range.
 
 ### Buffer
 
 ![PositiveBuffer](../img/automation/rebalance-buffer-positive.png)
 
-This adds a buffer on either side of the position range, in which rebalancing should not take place. For example if a user's position is in the 3000-3300 range, a buffer of 1% on the lower side will mean that rebalance will not take place when the price is between 2970 and 3000. While the price is in that buffer the position will remain as is.
+A positive buffer adds a margin outside the position range where rebalancing is held off. For a 3000–3300 position, a `1%` lower buffer holds off rebalancing between 2970 and 3000, and a `1%` upper buffer holds off between 3300 and 3333. Buffers are relative and stay proportional after each rebalance.
 
-Similarly in that example a buffer of 1% on the upper side will mean that rebalance will not take place between 3300 and 3333.
-
-Buffer settings are relative, so a buffer of 1%, 1% will remain so when a position is rebalanced (1% below the new lower end, 1% above the new upper end).
-
-Negative buffers are also allowed.
+Negative buffers are also allowed:
 
 ![Negative Buffer](../img/automation/rebalance-buffer-negative.png)
 
-A buffer of -1% on the lower side in the example above would mean that the rebalance would not take place when the price is between 3030 and 3300, but it will take place when the price is below 3030, while the position might still be in range.
+A `-1%` lower buffer on a 3000–3300 position triggers rebalancing below 3030 (while still in range), and a `-1%` upper buffer triggers above 3267.
 
-Similarly a buffer of -1% on the upper side would mean that the rebalance would not take place when the price is between 3000 and 3267, but it will take place when the price is above 3267, while the position might still be in range.
-
-### Stop Loss
+### Cutoff (Stop Loss)
 
 ![Stop Loss](../img/automation/rebalance-stop-loss.png)
 
-Stop loss indicates fixed prices, below or above which rebalance stops taking place. Continuing the previous example, a stop loss value of 2700 on the lower side will mean that automatic rebalancing will stop completely if the price drops below 2700.
+Cutoff (stop loss) sets fixed absolute prices below or above which auto-rebalance stops running (for example, 2700 lower and 3600 upper). Cutoffs stay fixed across rebalances and snap to the nearest valid tick. Crossing a cutoff pauses rebalancing without closing the position; if you want the position closed automatically at a price level, use [Auto-Exit](exit.md).
 
-The same mechanism on the upper side if setting a stop loss of 3600 would disable all automatic rebalancing once the price goes above 3600.
+### Combined Example
 
-Stop loss settings are absolute, so a stop loss setting of 2700, 3600 will remain the same when a position is rebalanced.
+For a 3000–3300 position with `1%` buffers and cutoffs at 2700 and 3600:
 
-Stop loss values are defined in tick prices, so e.g. when entering 2500 it might be converted to the nearest available tick (see screenshot).
+- Rebalance triggers in `2700–2970` and `3333–3600` (after any configured delay).
+- Rebalance does not run in `0–2700`, `2970–3000`, `3300–3333`, or `3600+`.
 
-The position remains as is, stop loss does not trigger an exit.
+## On-Chain vs Keeper Enforcement
 
-### Advanced Settings Example
+`NftSettingsRegistry` stores all rebalance settings on-chain, but not every field is checked by the smart contracts at execution time:
 
-Putting all advanced settings together, for the example position of 3000-3300, creates two ranges on either side of the user's position where automatic rebalance will take place:
-
-- 2700-2970 and 3333-3600
-
-As well as four ranges where automatic rebalance will not take place:
-
-- 0-2700
-- 2970-3000
-- 3300-3333
-- 3600-infinite
-
-The advanced settings are entirely optional; the default behaviour when not setting a buffer and stop loss would be to rebalance whenever the position is out of range.
+| Check | Where enforced | Notes |
+| --- | --- | --- |
+| Authorization, consent, and position opt-in | On-chain (`Automation`, `NftSettingsRegistry`) | Requires automator permission, owner consent, and `autoRebalance == true` |
+| Trigger ticks and buffers (`bufferTicksBelow`, `bufferTicksAbove`) | On-chain (`NftSettingsRegistry.validateRebalanceFor`) | Reverts if current pool tick is still inside the buffered range |
+| Cutoff ticks (`cutoffTickLow`, `cutoffTickHigh`) | On-chain (`NftSettingsRegistry.validateRebalanceFor`) | Reverts if current pool tick is at or outside the cutoff ticks |
+| Position drain, destination pool, and shift range geometry | On-chain (`NftFarmStrategy`, `ShiftMath`) | Replacement must drain the old position, stay on the pinned pool, and match exact shift ticks in shift mode |
+| Prepaid gas cap, balance, and cadence | On-chain (`GasAccount`) | Cadence is checked pre-call where required; cap and balance are checked in `GasAccount.charge` after the strategy call, reverting the operation if exceeded |
+| `dustBP`, `slippageBP`, `priceImpactBP`, `delayMin` | Off-chain (keeper) | Stored on-chain as advisory policy and migrated across rebalances, but not read by execution contracts; swap and mint minimums come from keeper-supplied calldata |

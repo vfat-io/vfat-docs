@@ -1,37 +1,39 @@
-# Yield View
+# Yield
 
-Compare yield products across DeFi, enter and exit positions, compound your earnings in 1 click. All from one interface.
-
-vfat.io lets you choose from a plethora of DeFi products, and offers intuitive and seamless interaction. No more convoluted series of transactions such as swapping, adding liquidity and staking needed to start earning yield. No more having to use 3 or 4 websites and getting a PhD in invariants to accomplish the above. Simply choose the pool you want and click Deposit.
+[vfat.io/yield](https://vfat.io/yield) lists liquidity pools and farms across supported EVM chains and DeFi protocols. See [vfat.io/protocols](https://vfat.io/protocols) for the current list of supported protocols and chains.
 
 ![Yield View](img/yield/yield-view.png)
 
-At launch two projects are supported, [Velodrome](https://velodrome.finance/) on Optimism and [Aerodrome](https://aerodrome.finance/) on Base.
+Each row represents a pool and shows its TVL, 7-day volume, earnings, and APR. Pools can support two deposit modes: **Unstaked** (providing liquidity to the pool for swap fees) and **Staked** (depositing and staking into a farm for token incentives, plus swap fees where the protocol retains them for staked LPs). Use the filters above the table to view **Staked** farms, **Unstaked** pools, or both, or narrow by chain, protocol, fee tier, and APR.
 
-Each pool in these projects is comprised of two tokens, and can be either stable (token prices should be similar) or volatile (all other pools). The total value locked (TVL), chain, and APR are shown for each pool.
+Supported pool types include volatile and stable AMM pairs (vAMM/sAMM, Uniswap V2, Curve), concentrated liquidity (Uniswap V3/V4, Aerodrome/Velodrome Slipstream, Algebra), Liquidity Book (discrete price bins), and Ekubo.
 
-After connecting your wallet and choosing a pool you want to enter, you can do so in one click by using the Deposit button at the end of the row. There is a pre-selected amount of ETH to quick deposit, which can be adjusted by the drop-down menu:
+### Depositing
+
+On wider screens, the **Deposit** button at the end of a supported row quick-deposits the chain's native token with no automation (using the pool's average range on concentrated-liquidity pools, or fixed `±10` bins on Liquidity Book; disabled on pools without quick-deposit support or an average range):
 
 ![Quick Deposit](img/yield/quick-deposit.png)
 
-Alternatively by clicking anywhere on a pool row, it is loaded into the action menu:
+Click any pool row to open the full action pane:
 
 ![Action Menu](img/yield/action-menu.png)
 
-There you can enter a custom ETH amount to deposit, or choose a different token to deposit with. Select your preferred slippage, and view the route taken by expanding the Deposit details box.
+From the action pane you can deposit any token in your wallet, provide both underlying tokens without a swap, or fund a supported deposit from another chain. For concentrated-liquidity pools you also set your price range and can enable [Automation](automation/index.md) alongside the deposit. Expand the deposit details to inspect slippage, price impact, max dust, and the swap route before signing:
 
 ![Route View](img/yield/route-view.png)
 
-After depositing, you can also view your position in the Deposits tab at the top:
+### Managing Positions
+
+Open positions appear in [Portfolio](portfolio.md) (legacy `/deposits` and `/positions` links redirect there), where you can track range status, unclaimed rewards, and PnL across chains and wallets:
 
 ![Position View](img/yield/position-view.png)
 
-The quick actions on the right allow you to Compound your earnings, or Exit back to ETH. Selecting the row brings up more options such as withdrawing to a different token, or harvesting any earnings and optionally converting them to ETH or a different token.
+Row quick actions let you compound or harvest in one click, and open a quick review panel to rebalance out-of-range positions or exit (which can also run immediately once you tick **Skip this review next time**). Selecting a position opens tabs to increase, withdraw (to a single token, underlying tokens, or the LP/NFT), rebalance, harvest (keeping reward tokens or converting them to a chosen token), compound, or move the position to another pool:
 
 ![Harvest](img/yield/harvest.png)
 
 ### Contract Infrastructure
 
-[vfat.io Yield](https://vfat.io/yield) is powered by Sickle, a self-custodied contract that is deployed on each chain when making your first deposit. Sickle can perform complex actions in a single transaction, as defined in Strategy contracts, such as the inaugural Aerodrome Strategy.
+Yield positions are held in [Sickle](sickle.md) (shown as your **vfat account** in the app), a self-custodied contract deployed per chain on your first deposit. Sickle batches swaps, liquidity adds, and staking into a single transaction through registered strategy contracts.
 
-Contracts have been audited multiple times; see [Audits](audits.md) for all published reports. Please note smart contracts bear risk regardless of audits, and there is always the underlying risk of the pool entered.
+Contracts have been audited multiple times; see [Audits](audits.md) for published reports. Smart contracts carry risk regardless of audits, as do the underlying pools you enter.
