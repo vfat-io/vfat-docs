@@ -2,74 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://docs.vfat.io/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/automation/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/yield/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
-  </url>
-  <url>
-    <loc>https://docs.vfat.io/fees/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/portfolio/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.vfat.io/fees/</loc>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/swap-and-bridge/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/moves-and-batch/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/data/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/sickle/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
-  </url>
-  <url>
-    <loc>https://docs.vfat.io/automation/gas-account/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/mcp/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.vfat.io/automation/gas-account/</loc>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/support/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/audits/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
-  </url>
-  <url>
-    <loc>https://docs.vfat.io/automation/rebalance/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/aprs/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
+  </url>
+  <url>
+    <loc>https://docs.vfat.io/automation/rebalance/</loc>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/automation/compound/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/automation/harvest/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
   <url>
     <loc>https://docs.vfat.io/automation/exit/</loc>
-    <lastmod>2026-12-09T19:26:50Z</lastmod>
+    <lastmod>2026-12-09T19:41:14Z</lastmod>
   </url>
 </urlset>

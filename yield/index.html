@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850145246046">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146115890">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -43,11 +43,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../resources/css/retype.css?v=4.6.0.850145246046" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.850146115890" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850146115890" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850146115890" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -159,7 +159,7 @@
 <h1 id="yield">Yield</h1>
 <p><a href="https://vfat.io/yield">vfat.io/yield</a> lists liquidity pools and farms across supported EVM chains and DeFi protocols. See <a href="https://vfat.io/protocols">vfat.io/protocols</a> for the current list of supported protocols and chains.</p>
 <figure class="content-center">
-    <img src="../img/yield/yield-view.png" alt="Yield View" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1099" height="739" />
+    <img src="../img/yield/yield-view.png" alt="Yield View" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="1440" height="900" />
     <figcaption class="caption">Yield View</figcaption>
 </figure>
 <p>Each row represents a pool and shows its TVL, 7-day volume, earnings, and APR. Pools can support two deposit modes: <strong>Unstaked</strong> (providing liquidity to the pool for swap fees) and <strong>Staked</strong> (depositing and staking into a farm for token incentives, plus swap fees where the protocol retains them for staked LPs). Use the filters above the table to view <strong>Staked</strong> farms, <strong>Unstaked</strong> pools, or both, or narrow by chain, protocol, fee tier, and APR.</p>
@@ -167,12 +167,12 @@
 <h3 id="depositing">Depositing</h3>
 <p>On wider screens, the <strong>Deposit</strong> button at the end of a supported row quick-deposits the chain&#x27;s native token with no automation (using the pool&#x27;s average range on concentrated-liquidity pools, or fixed <code translate="no" v-pre>±10</code> bins on Liquidity Book; disabled on pools without quick-deposit support or an average range):</p>
 <figure class="content-center">
-    <img src="../img/yield/quick-deposit.png" alt="Quick Deposit" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="282" height="119" />
+    <img src="../img/yield/quick-deposit.png" alt="Quick Deposit" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="660" height="375" />
     <figcaption class="caption">Quick Deposit</figcaption>
 </figure>
 <p>Click any pool row to open the full action pane:</p>
 <figure class="content-center">
-    <img src="../img/yield/action-menu.png" alt="Action Menu" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="571" height="429" />
+    <img src="../img/yield/action-menu.png" alt="Action Menu" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="554" height="900" />
     <figcaption class="caption">Action Menu</figcaption>
 </figure>
 <p>From the action pane you can deposit any token in your wallet, provide both underlying tokens without a swap, or fund a supported deposit from another chain. For concentrated-liquidity pools you also set your price range and can enable <a href="../automation/">Automation</a> alongside the deposit. Expand the deposit details to inspect slippage, price impact, max dust, and the swap route before signing:</p>

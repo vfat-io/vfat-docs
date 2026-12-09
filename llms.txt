@@ -1,6 +1,6 @@
 ﻿# vfat.io Documentation
 
-> vfat.io is a portfolio management app
+> vfat.io is a non-custodial DeFi yield and portfolio app across EVM chains:
 
 - [vfat.io Documentation](https://docs.vfat.io/index.md): vfat.io Documentation
 - [Yield](https://docs.vfat.io/yield.md): vfat.io/yield lists liquidity pools and farms across supported EVM chains and DeFi protocols. See vfat.io/protocols for the current list of supported protocols and chains.

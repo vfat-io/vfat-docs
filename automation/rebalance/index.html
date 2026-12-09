@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850145246046">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146115890">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -43,11 +43,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.850145246046" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850146115890" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850146115890" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850145246046" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850146115890" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -166,7 +166,7 @@
 <li>When opening a new position:</li>
 </ol>
 <figure class="content-center">
-    <img src="../../img/automation/rebalance-new-position.png" alt="New Position" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="498" height="190" />
+    <img src="../../img/automation/rebalance-new-position.png" alt="New Position" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="554" height="900" />
     <figcaption class="caption">New Position</figcaption>
 </figure>
 <ol start="2">
@@ -179,13 +179,13 @@
 <h2 id="required-configuration">Required Configuration</h2>
 <h3 id="rewards">Rewards</h3>
 <figure class="content-center">
-    <img src="../../img/automation/rebalance-rewards.png" alt="Rewards" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="450" height="224" />
+    <img src="../../img/automation/rebalance-rewards.png" alt="Rewards" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="554" height="715" />
     <figcaption class="caption">Rewards</figcaption>
 </figure>
 <p>Accumulated rewards can be compounded into the new position or harvested to your wallet (kept as-is or converted to a chosen token). Reward handling during auto-rebalance carries the 1.2% automated harvest fee on top of the position rebalance fee (see <a href="../../fees/">Fees</a>).</p>
 <h3 id="dust-slippage-price-impact-and-delay">Dust, Slippage, Price Impact, and Delay</h3>
 <figure class="content-center">
-    <img src="../../img/automation/rebalance-dust-slippage-impact.png" alt="Dust-Slippage-Impact" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="447" height="224" />
+    <img src="../../img/automation/rebalance-dust-slippage-impact.png" alt="Dust-Slippage-Impact" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="554" height="535" />
     <figcaption class="caption">Dust-Slippage-Impact</figcaption>
 </figure>
 <h4 id="dust">Dust</h4>
@@ -200,19 +200,19 @@
 <p>Without advanced settings, auto-rebalance triggers whenever the position is out of range.</p>
 <h3 id="buffer">Buffer</h3>
 <figure class="content-center">
-    <img src="../../img/automation/rebalance-buffer-positive.png" alt="PositiveBuffer" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="446" height="196" />
+    <img src="../../img/automation/rebalance-buffer-positive.png" alt="PositiveBuffer" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="554" height="585" />
     <figcaption class="caption">PositiveBuffer</figcaption>
 </figure>
 <p>A positive buffer adds a margin outside the position range where rebalancing is held off. For a 3000–3300 position, a <code translate="no" v-pre>1%</code> lower buffer holds off rebalancing between 2970 and 3000, and a <code translate="no" v-pre>1%</code> upper buffer holds off between 3300 and 3333. Buffers are relative and stay proportional after each rebalance.</p>
 <p>Negative buffers are also allowed:</p>
 <figure class="content-center">
-    <img src="../../img/automation/rebalance-buffer-negative.png" alt="Negative Buffer" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="428" height="192" />
+    <img src="../../img/automation/rebalance-buffer-negative.png" alt="Negative Buffer" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="554" height="538" />
     <figcaption class="caption">Negative Buffer</figcaption>
 </figure>
 <p>A <code translate="no" v-pre>-1%</code> lower buffer on a 3000–3300 position triggers rebalancing below 3030 (while still in range), and a <code translate="no" v-pre>-1%</code> upper buffer triggers above 3267.</p>
 <h3 id="cutoff-stop-loss">Cutoff (Stop Loss)</h3>
 <figure class="content-center">
-    <img src="../../img/automation/rebalance-stop-loss.png" alt="Stop Loss" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="454" height="207" />
+    <img src="../../img/automation/rebalance-stop-loss.png" alt="Stop Loss" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" width="554" height="515" />
     <figcaption class="caption">Stop Loss</figcaption>
 </figure>
 <p>Cutoff (stop loss) sets fixed absolute prices below or above which auto-rebalance stops running (for example, 2700 lower and 3600 upper). Cutoffs stay fixed across rebalances and snap to the nearest valid tick. Crossing a cutoff pauses rebalancing without closing the position; if you want the position closed automatically at a price level, use <a href="../exit/">Auto-Exit</a>.</p>
