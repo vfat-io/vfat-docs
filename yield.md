@@ -15,7 +15,7 @@ Supported pool types include volatile and stable AMM pairs (vAMM/sAMM, Uniswap V
 
 ### Depositing
 
-On wider screens, the **Deposit** button at the end of a row quick-deposits the chain's native token (using the pool's average range on concentrated-liquidity pools, with no automation):
+On wider screens, the **Deposit** button at the end of a supported row quick-deposits the chain's native token with no automation (using the pool's average range on concentrated-liquidity pools, or fixed `±10` bins on Liquidity Book; disabled on pools without quick-deposit support or an average range):
 
 ![Quick Deposit](img/yield/quick-deposit.png)
 
@@ -33,7 +33,7 @@ Open positions appear in [Portfolio](portfolio.md) (legacy `/deposits` and `/pos
 
 ![Position View](img/yield/position-view.png)
 
-Row quick actions let you compound, rebalance out-of-range positions, harvest, or exit in one click. Selecting a position opens tabs to increase, withdraw (to a single token, underlying tokens, or the LP/NFT), rebalance, harvest (keeping reward tokens or converting them to a chosen token), compound, or move the position to another pool:
+Row quick actions let you compound or harvest in one click, and open a quick review panel to rebalance out-of-range positions or exit (which can also run immediately once you tick **Skip this review next time**). Selecting a position opens tabs to increase, withdraw (to a single token, underlying tokens, or the LP/NFT), rebalance, harvest (keeping reward tokens or converting them to a chosen token), compound, or move the position to another pool:
 
 ![Harvest](img/yield/harvest.png)
 

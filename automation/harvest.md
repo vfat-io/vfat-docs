@@ -7,7 +7,7 @@ order: 30
 
 Auto-Harvest claims your position's rewards automatically once they are worth at least $50.
 
-There is a 1.2% auto-harvest fee on rewards. By default the keeper pays network gas from this fee, so the fee must also cover gas cost — meaning the effective threshold can be higher than $50 when gas is expensive. With a funded [Prepaid Gas Account](gas-account.md), eligible runs whose fees fall short pay metered gas from your prepaid balance instead (subject to your per-op cap and minimum charge interval); the $50 minimum and 1.2% fee still apply.
+There is a 1.2% auto-harvest fee on rewards. In default fee mode, the keeper checks that the automation portion of this fee (0.3% of rewards) covers network gas — meaning the effective threshold can be higher than $50 when gas is expensive. With a funded [Prepaid Gas Account](gas-account.md), eligible runs whose fees fall short pay metered gas from your prepaid balance instead (subject to your per-op cap and minimum charge interval); the $50 minimum and 1.2% fee still apply.
 
 The setting can be enabled in two places:
 

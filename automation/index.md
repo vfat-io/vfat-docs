@@ -23,4 +23,4 @@ Auto-Harvest and Auto-Compound are mutually exclusive per position (configured u
 
 ### How Gas Is Paid
 
-By default, automation runs in fee mode: the keeper pays network gas out of protocol fees and skips runs whose fees would not cover gas. To keep automation running when protocol fees fall short — such as on small positions or expensive chains — fund a [Prepaid Gas Account](gas-account.md) on that chain. Strategy fees still apply; see [Fees](../fees.md).
+By default, automation runs in fee mode: the keeper pays network gas out of protocol fees and skips runs whose fees do not cover gas. Funding a [Prepaid Gas Account](gas-account.md) lets regular single-position runs fall back to prepaid gas when fees fall short (while multi-compound, Liquidity Book, Ekubo, and Metric automation debit an enabled Gas Account on every run). Strategy fees still apply; see [Fees](../fees.md).

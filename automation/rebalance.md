@@ -9,7 +9,7 @@ When a concentrated-liquidity (CL) position goes out of range, rebalancing withd
 
 Auto-Rebalance monitors out-of-range positions in a loop. When trigger conditions are met, the keeper requests quotes across supported aggregators and simulates the transaction. If the simulated dust, slippage, and price impact are within your configured limits, the rebalance executes; otherwise it retries on the next loop.
 
-In default fee mode, auto-rebalance runs only when the protocol rebalance fee covers the estimated gas cost (including L1 data fees on rollups). The minimum position size therefore varies with live gas prices and the pool's fee tier (`0.01%`, `0.03%`, or `0.05%`); the app displays the current estimate in the deposit and position forms. Funding a [Prepaid Gas Account](gas-account.md) removes this fee-coverage gate so eligible rebalances pay metered gas from your prepaid balance instead of being skipped.
+In default fee mode, auto-rebalance runs only when the protocol rebalance fee covers the estimated gas cost (including L1 data fees on rollups). The minimum position size therefore varies with live gas prices and the rebalance fee rate for the pool's fee tier (`0.01%`, `0.03%`, or `0.05%`; Liquidity Book positions use a bin-step rate); the app displays the current estimate in the deposit and position forms. Funding a [Prepaid Gas Account](gas-account.md) removes this fee-coverage gate so eligible rebalances pay metered gas from your prepaid balance instead of being skipped.
 
 By default, the replacement position keeps the same width and the same ratio of tick spaces below to tick spaces above the active tick (for example, -100 / +300 ticks remains -100 / +300 after rebalancing). Auto-Rebalance settings migrate automatically onto the replacement position.
 
@@ -90,5 +90,5 @@ For a 3000–3300 position with `1%` buffers and cutoffs at 2700 and 3600:
 | Trigger ticks and buffers (`bufferTicksBelow`, `bufferTicksAbove`) | On-chain (`NftSettingsRegistry.validateRebalanceFor`) | Reverts if current pool tick is still inside the buffered range |
 | Cutoff ticks (`cutoffTickLow`, `cutoffTickHigh`) | On-chain (`NftSettingsRegistry.validateRebalanceFor`) | Reverts if current pool tick is at or outside the cutoff ticks |
 | Position drain, destination pool, and shift range geometry | On-chain (`NftFarmStrategy`, `ShiftMath`) | Replacement must drain the old position, stay on the pinned pool, and match exact shift ticks in shift mode |
-| Prepaid gas cap and balance | On-chain (`GasAccount`) | Enforced before execution when using prepaid gas |
+| Prepaid gas cap, balance, and cadence | On-chain (`GasAccount`) | Cadence is checked pre-call where required; cap and balance are checked in `GasAccount.charge` after the strategy call, reverting the operation if exceeded |
 | `dustBP`, `slippageBP`, `priceImpactBP`, `delayMin` | Off-chain (keeper) | Stored on-chain as advisory policy and migrated across rebalances, but not read by execution contracts; swap and mint minimums come from keeper-supplied calldata |

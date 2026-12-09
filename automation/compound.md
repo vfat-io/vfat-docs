@@ -11,7 +11,7 @@ On each run, the keeper estimates a reward threshold from position size, APR, an
 
 You can compound back into the same position or route rewards into another eligible position in your Sickle on the same chain (including eligible off-chain rewards such as Merkl).
 
-There is a 1.8% auto-compound fee on rewards. By default the keeper pays network gas from this fee and waits until the fee covers gas. With a funded [Prepaid Gas Account](gas-account.md), eligible runs whose fees fall short pay metered gas from your prepaid balance instead (subject to your per-op cap and minimum charge interval); the 1.8% fee and reward threshold still apply.
+There is a 1.8% auto-compound fee on rewards. In default fee mode, the keeper checks that the automation portion of this fee (0.9% of rewards) covers network gas before executing. With a funded [Prepaid Gas Account](gas-account.md), single-position auto-compound falls back to paying metered gas when fees fall short, while multi-compound (compounding into another position) debits your prepaid balance on every run (subject to your per-op cap and minimum charge interval); the 1.8% fee and reward threshold still apply.
 
 The setting can be enabled in two places:
 

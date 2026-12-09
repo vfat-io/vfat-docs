@@ -21,7 +21,10 @@ A swap during deposit or withdrawal carries a fee even if you start from one of 
 | Withdraw to both underlying tokens (no swap) | 0% |
 | Withdraw to single token (swap takes place) | 0.09% |
 | Cross-chain withdraw (`BridgeWithdrawFee`) | 0.09% (plus 0.9% on harvested rewards) |
-| Move between farms (`FarmMoveFee`) | 0.01% of position (plus 0.9% on harvested rewards) |
+| Move between farms (`CrossFarmMoveStrategy`) | 0.01% of position (plus 0.9% on harvested rewards) |
+| Move NFT position (`NftFarmStrategy.move`) | Same tiered fee as rebalance (`0.01%` / `0.03%` / `0.05%`) plus 0.9% on harvested rewards |
+
+The `0%` no-swap rows apply to `Withdraw` (and `simpleExit`). Combined `Exit` (harvest + withdraw) actions always charge `0.09%` on the withdrawn position plus the harvest fee on collected rewards, even when exiting without a swap.
 
 ### Position Management and Automation
 
@@ -35,15 +38,15 @@ A swap during deposit or withdrawal carries a fee even if you start from one of 
 | [Auto-Harvest](automation/harvest.md) | 1.2% of rewards |
 | [Auto-Compound](automation/compound.md) | 1.8% of rewards |
 | [Auto-Rebalance](automation/rebalance.md) | Same position fee as manual rebalance; 1.2% on collected rewards |
-| [Auto-Exit](automation/exit.md) | Standard withdrawal fee (0% no swap, 0.09% with swap) plus 1.2% on collected rewards |
+| [Auto-Exit](automation/exit.md) | 0.09% of position plus 1.2% on collected rewards |
 
 ### Swaps (`/swap`)
 
-External DEX aggregator routes on [vfat.io/swap](https://vfat.io/swap) carry **0%** extra vfat fee; quoted output reflects the aggregator's net return. Routes executed through vfat's own `SwapRouter` or `BridgeRouter` carry a **0.01%** (1 bp) router fee, already deducted in the quoted output so routes compare directly. Bridge relayer and messaging fees (Across, Stargate/LayerZero, Hyperlane) are shown on the route.
+External DEX aggregator routes on [vfat.io/swap](https://vfat.io/swap) have no fixed vfat interface fee (aggregator-specific protocol or partner/surplus settings may still apply depending on deployment configuration). Routes executed through vfat's own `SwapRouter` or `BridgeRouter` — including plain `BridgeRouter` bridges, while direct Stargate V2 routes carry none — charge a **0.01%** (1 bp) router fee, deducted in validated quoted outputs. Bridge relayer and messaging fees (Across, Stargate/LayerZero, Hyperlane) are shown on the route.
 
 ### Automation Gas Billing
 
-By default, automation runs in fee mode: the keeper pays network gas out of protocol fees and skips runs when fees do not cover gas. Funding a [Prepaid Gas Account](automation/gas-account.md) lets eligible runs pay metered gas from your prepaid balance when protocol fees fall short. Strategy fees still apply; prepaid gas does not waive or reduce them.
+For regular single-position automation, the keeper runs in fee mode by default and pays network gas out of protocol fees, skipping runs when the fee portion cannot cover gas. Funding a [Prepaid Gas Account](automation/gas-account.md) lets those runs fall back to paying metered gas from your prepaid balance when fees fall short; multi-compound, Liquidity Book (Bin), Ekubo, and Metric automation debit an enabled Gas Account on every run. Strategy fees still apply; prepaid gas does not waive or reduce them.
 
 ### Token Transfer Taxes
 

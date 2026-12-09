@@ -17,7 +17,7 @@ Reward APR annualizes current per-second token emissions (plus eligible off-chai
 
 ### Fee APR
 
-Fee APR is based on swap fees, which accrue only when trades occur in the pool. vfat annualizes the previous 7 days of pool swap fees (or the pool's age since creation, with a 1-day minimum, for pools younger than 7 days) over eligible liquidity. Because past volume may not match future volume, Fee APR is an estimate. If fee data is temporarily unavailable, APR displays as unavailable rather than zero.
+Fee APR is based on swap fees, which accrue only when trades occur in the pool. vfat generally annualizes the previous 7 days of pool swap fees (or the pool's age since creation, with a 1-day minimum, for pools younger than 7 days) over eligible liquidity; some pools use a 24h window (`Fee APR (24h)`), and Uniswap V4 pools use a recorded fee-return replay. Because past volume may not match future volume, Fee APR is an estimate. If fee data is temporarily unavailable, positions with active token rewards show rewards-only APR (and show unavailable only when no APR component is available; Uniswap V4 position previews treat missing fee data as `0`).
 
 ### Concentrated Liquidity (CL) APR
 
@@ -29,7 +29,7 @@ Where each figure comes from:
 
 | Surface | What it measures |
 | --- | --- |
-| Yield table (**Avg APR**) | Estimated in-range APR for a position using the pool's average range width (or the width chosen in **APR Options**: Average, Narrowest, Custom ticks, or Custom %) |
+| Yield table APR column (**Avg APR**, **Max APR**, etc.) | Estimated in-range APR for the pool's average range width by default; the column header updates to match your **APR Options** mode (**Average**, **Narrowest**, **Custom (ticks)**, or **Custom (%)**) |
 | Pool details (**Fee APR**) | Whole-pool swap fee rate without token rewards or range narrowing |
 | Deposit and position forms (**APR**) | Estimated in-range APR for your exact selected tick range and deposit size |
 
