@@ -1,12 +1,15 @@
 input: .
 output: .retype
 url: docs.vfat.io
+exclude:
+  - README.md
+  - scripts/**
 branding:
   title: vfat.io
   label: Docs
-  logo: img/vfat_bird-modified.png
+  logo: img/vfat-bird-modified.png
 links:
-  - text: Getting Started
-    link: https://retype.com/guides/getting-started/
+  - text: vfat.io
+    link: https://vfat.io
 footer:
   copyright: "&copy; Copyright {{ year }}. All rights reserved."
