@@ -1,0 +1,18 @@
+﻿# vfat.io Documentation
+
+> vfat.io is a portfolio management app
+
+- [vfat.io Documentation](https://docs.vfat.io/index.md): vfat.io Documentation
+- [Portfolio View](https://docs.vfat.io/portfolio.md): Main view After connecting your wallet, or entering a 0x address or ENS name, you are shown that wallet's positions on all chains. You can see the balance, current price and $ total for each position.
+- [Sickle](https://docs.vfat.io/sickle.md): Sickle is a smart contract wallet, deployed for each vfat.io user on each chain in order to manage their yield farming positions. It is similar to DSProxy.
+- [Yield View](https://docs.vfat.io/yield.md): Compare yield products across DeFi, enter and exit positions, compound your earnings in 1 click. All from one interface.
+- [Fee Structure](https://docs.vfat.io/fees.md): Depending on your choice of deposit or withdrawal method, there may be a charge, according to the table below:
+- [Automation](https://docs.vfat.io/automation/index.md): Sickle enables three different forms of automation:
+- [APRs](https://docs.vfat.io/aprs.md): Reward APR is based on token rewards. These are emitted every second, so the calculated APR closely matches the expected returns.
+- [Audits](https://docs.vfat.io/audits.md): Published vfat and Sickle smart contract reviews by yAudit, in chronological order:
+
+## Automation
+
+- [Automatic Compound](https://docs.vfat.io/automation/compound.md): Auto-Compound automatically compounds your positions at the optimal frequency.
+- [Automatic Harvest](https://docs.vfat.io/automation/harvest.md): Auto-Harvest automatically harvests your positions, currently each time the rewards are above the equivalent of $50.
+- [Automatic Rebalance](https://docs.vfat.io/automation/rebalance.md): When a concentrated liquidity (CL) position is out of range, it needs rebalancing. This is done by withdrawing the single token in the position (since
