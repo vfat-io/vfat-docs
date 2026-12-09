@@ -26,7 +26,7 @@ Enabling Auto-Rebalance can be done in two places.
 
 ![Rewards](../img/automation/rebalance-rewards.png)
 
-There are two ways to handle the rewards that a position has accumulated before it went out of range, they can be either compounded back into the position or harvested out to the user's wallet. Optionally when harvesting it can be converted to a different token. The fee charged is 1.8% of rewards. 
+There are two ways to handle the rewards that a position has accumulated before it went out of range, they can be either compounded back into the position or harvested out to the user's wallet. Optionally when harvesting it can be converted to a different token. Reward handling during auto-rebalance carries the automated harvest fee (1.2% of rewards; see [Fees](../fees.md)).
 
 ### Dust - Slippage - Price Impact
 

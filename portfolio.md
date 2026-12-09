@@ -24,6 +24,6 @@ When viewing multiple wallets, you can see a breakdown of which wallet holds whi
 
 ![Sub-balances](img/portfolio/sub-balances.png)
 
-Clicking on the link next to a token price brings up the liquidity page, for example [Mainnet USDC](https://vfat.io/token/1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48)
+Clicking on the link next to a token price brings up the liquidity page, for example [Mainnet USDC](https://vfat.io/token?chainId=1&tokenAddress=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48)
 
 ![Token liquidity](img/portfolio/token-liquidity.png)

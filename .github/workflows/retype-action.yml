@@ -1,14 +1,36 @@
-name: Publish Retype powered website to GitHub Pages
+name: Build and publish Retype documentation
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
+  validate:
+    name: Build and validate docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: retype-build
+        uses: retypeapp/action-build@v4
+
+      - name: Validate docs links, config, and output
+        env:
+          RETYPE_OUTPUT_PATH: ${{ steps.retype-build.outputs.retype-output-path }}
+        run: python3 scripts/check_docs.py --output-dir "$RETYPE_OUTPUT_PATH"
+
   publish:
     name: Publish to retype branch
-
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
 
     permissions:
@@ -17,12 +39,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v1
-        with:
-          dotnet-version: 7.0.x
+      - uses: retypeapp/action-build@v4
 
-      - uses: retypeapp/action-build@latest
-
-      - uses: retypeapp/action-github-pages@latest
+      - uses: retypeapp/action-github-pages@v4
         with:
           update-branch: true
