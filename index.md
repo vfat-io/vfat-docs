@@ -6,18 +6,13 @@ label: Welcome
 
 ![](img/vfat-bird-modified.png)
 
-<br>
+[vfat.io](https://vfat.io) is a non-custodial DeFi yield and portfolio app across EVM chains:
 
-[vfat.io](https://vfat.io) is a portfolio management app
+- Compare pools and farms on [Yield](yield.md) and enter or exit from any token in one transaction through [Sickle](sickle.md).
+- Track positions, PnL, and token balances across multiple wallets in [Portfolio](portfolio.md).
+- Automate harvesting, compounding, and rebalancing with [Automation](automation/index.md).
+- Compare DEX swap and cross-chain bridge routes in [Swap & Bridge](swap-and-bridge.md) ([vfat.io/swap](https://vfat.io/swap)).
 
-- You can view your positions for multiple wallets across all EVM chains
-
-- You can interact with them (Stake / Unstake / Claim / etc)
-
-- You can find new opportunities in our [Yield page](https://vfat.io/yield)
-
-<br>
-
-To get started, head over to [vfat.io](https://vfat.io) and either Connect your wallet, or enter an address or ENS name:
+To get started, head to [vfat.io](https://vfat.io) and connect a wallet or watch any `0x` address or ENS name:
 
 ![Landing Page](img/landing-page.png)
