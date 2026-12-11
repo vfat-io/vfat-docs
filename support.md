@@ -6,7 +6,7 @@ You can open a support ticket directly from a failed transaction or action pane,
 
 Tickets attach relevant session diagnostics automatically so you do not have to reconstruct the failure by hand: recent transaction steps, hashes, errors, failed API request IDs, connected/watched wallets, delayed chains, pending bridges, and browser/app version. Any RPC URL in an error is stripped to its host and port. Everything included is shown in the form before submission, and nothing is sent until you click **Create ticket**.
 
-[vfat.io/support](https://vfat.io/support) lists **Active** and **Closed** tickets for every wallet in your wallet center (connected or watched). Reading a ticket requires no signature. Creating a ticket, posting a reply (up to 4,000 characters, with screenshot paste), closing, or reopening signs a message with the ticket's wallet (no on-chain transaction is sent) and requires a bot check. Closed tickets are automatically deleted after 30 days.
+[vfat.io/support](https://vfat.io/support) lists **Active** and **Closed** tickets for every wallet in your wallet center (connected or watched). Reading a ticket requires no signature. Creating a ticket, posting a reply (up to 4,000 characters, with screenshot paste), closing a ticket, or reopening it requires signing a message with the ticket's wallet (no on-chain transaction). Only creating, replying, and reopening require a bot check. Closed tickets are automatically deleted after 30 days.
 
 For product ideas and general feature requests, use the feedback board at [vfat.fdback.io](https://vfat.fdback.io).
 

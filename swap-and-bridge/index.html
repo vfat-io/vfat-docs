@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146115890">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850332581370">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -37,11 +37,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../resources/css/retype.css?v=4.6.0.850146115890" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.850332581370" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850146115890" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850332581370" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850146115890" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850332581370" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -153,9 +153,10 @@
 <h1 id="swap-and-bridge">Swap and Bridge</h1>
 <p><a href="https://vfat.io/swap">vfat.io/swap</a> compares same-chain DEX swap routes and cross-chain bridge routes side by side.</p>
 <h3 id="same-chain-swaps">Same-Chain Swaps</h3>
-<p>Enter the token and amount under <strong>You pay</strong> and the target token under <strong>You receive</strong>. vfat queries multiple DEX aggregators and vfat&#x27;s own router in parallel and ranks routes from highest to lowest net expected output.</p>
+<p>Enter the token and amount under <strong>You pay</strong> and the target token under <strong>You receive</strong>. vfat queries multiple DEX aggregators and vfat&#x27;s own router in parallel and ranks routes from highest to lowest quoted output.</p>
 <p>Configure slippage and price-impact limits before signing; routes above your price-impact limit require explicit confirmation. Wrapping or unwrapping native gas tokens (such as ETH and WETH) executes directly without an aggregator.</p>
-<p>External aggregator routes carry <strong>0%</strong> extra vfat fee. Routes executed through vfat&#x27;s <code translate="no" v-pre>SwapRouter</code> or <code translate="no" v-pre>BridgeRouter</code> carry a <strong>0.01%</strong> (1 bp) fee, already deducted in the quoted output so routes compare directly (see <a href="../fees/">Fees</a>). When viewing multiple wallets in <a href="../portfolio/">Portfolio</a>, you can pick a token from any wallet; the transaction window switches or connects the paying wallet first.</p>
+<p>External DEX aggregator routes have no fixed vfat interface fee. Aggregator-specific protocol fees and partner or surplus settings may apply depending on the deployment. vfat&#x27;s <code translate="no" v-pre>SwapRouter</code> charges a <strong>0.01%</strong> (1 bp) router fee. The deduction appears in the quoted output only after quote validation. See <a href="../fees/">Fees</a>.</p>
+<p>When viewing multiple wallets in <a href="../portfolio/">Portfolio</a>, you can pick a token from any wallet. The transaction window switches or connects the paying wallet first.</p>
 <h3 id="cross-chain-swaps-and-bridging">Cross-Chain Swaps and Bridging</h3>
 <p>Select a different destination chain at the top of the swap form to bridge tokens across supported networks via Across, Stargate (LayerZero), or protocol-native bridges:</p>
 <retype-table copy-text="| Provider | What it routes | Notes |
@@ -198,6 +199,7 @@
 </table>
 </div>
 </retype-table>
+<p>Routes through vfat&#x27;s <code translate="no" v-pre>BridgeRouter</code>, including plain bridges, carry the same <strong>0.01%</strong> router fee. The deduction appears in the quoted output only after quote validation. Direct Stargate V2 routes have no vfat router fee. Bridge relayer and messaging fees are shown on the route.</p>
 <p>Open <strong>Bridge history</strong> beside <strong>Routes</strong> to track indexed transfers, source and destination transaction links, and delivery status. If a destination swap fails after an Across fill, <strong>Bridge history</strong> offers <strong>Swap delivered tokens</strong> with a fresh quote. If you close the tab during a two-step <code translate="no" v-pre>xAERO</code> route, the delivered <code translate="no" v-pre>AERO</code> stays in your Base wallet and <strong>Bridge history</strong> links back to finish the second step.</p>
 <h3 id="cross-chain-deposits-and-withdrawals">Cross-Chain Deposits and Withdrawals</h3>
 <p>On supported farms in <a href="../yield/">Yield</a>, open <strong>Deposit asset</strong> and use the chain filter to fund a new position from a token on another chain. You sign the destination authorization and source bridge transaction, and the bridge executes the deposit into your destination Sickle on delivery (carries the <code translate="no" v-pre>0.09%</code> <code translate="no" v-pre>BridgeDepositFee</code> plus bridge/messaging fees).</p>

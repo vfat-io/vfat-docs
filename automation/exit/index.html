@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146115890">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850332581370">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -37,11 +37,11 @@
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../resources/css/retype.css?v=4.6.0.850146115890" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850332581370" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850146115890" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850332581370" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850146115890" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850332581370" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -165,7 +165,7 @@
 <ul>
 <li>Concentrated-liquidity and Ekubo positions store tick triggers (<code translate="no" v-pre>triggerTickLow</code>, <code translate="no" v-pre>triggerTickHigh</code>) snapped to pool tick spacing.</li>
 <li>Fungible LP positions store pool price triggers (<code translate="no" v-pre>triggerPriceLow</code>, <code translate="no" v-pre>triggerPriceHigh</code>, with selectable base and quote tokens on multi-token pools) and can also enforce low-reserve triggers (<code translate="no" v-pre>triggerReservesLow</code>).</li>
-<li>Liquidity Book (Bin) positions trigger relative to the active bin via <code translate="no" v-pre>exitBufferBelow</code> and <code translate="no" v-pre>exitBufferAbove</code>.</li>
+<li>For Liquidity Book (Bin) positions, the lower trigger qualifies when the pool&#x27;s active bin is more than <code translate="no" v-pre>exitBufferBelow</code> bins below the position&#x27;s lowest configured bin. The upper trigger qualifies when the active bin is more than <code translate="no" v-pre>exitBufferAbove</code> bins above the highest configured bin.</li>
 <li>Each trigger side has its own output token (<code translate="no" v-pre>exitTokenOutLow</code>, <code translate="no" v-pre>exitTokenOutHigh</code>), defaulting to the chain&#x27;s native token.</li>
 </ul>
 <p>When both triggers are enabled, the lower trigger must stay strictly below the upper trigger.</p>
@@ -173,7 +173,7 @@
 <p>Open <strong>Advanced settings</strong> to set the maximum <strong>Slippage</strong> (<code translate="no" v-pre>slippageBP</code>) and <strong>Price impact</strong> (<code translate="no" v-pre>priceImpactBP</code>) for the exit swap.</p>
 <p>On chains with <code translate="no" v-pre>ExitDelaySettingsRegistry</code>, a separate <strong>Delay before exiting (minutes)</strong> field accepts <code translate="no" v-pre>0</code> to <code translate="no" v-pre>255</code> minutes (<code translate="no" v-pre>0</code> adds no wait) for NFT, fungible LP, and Liquidity Book positions (Ekubo positions do not have an exit delay). The position must remain continuously past its trigger for that duration before qualifying; returning inside resets the timer.</p>
 <h3 id="on-chain-enforcement-timing-and-fees">On-Chain Enforcement, Timing, and Fees</h3>
-<p>On-chain <code translate="no" v-pre>validateExitFor</code> checks that <code translate="no" v-pre>autoExit</code> is enabled and that the position&#x27;s configured trigger condition (tick, price/reserves, or bin buffer) has been met. Slippage, price impact, and exit delay are enforced off-chain by the keeper when quoting and simulating the route.</p>
+<p>On-chain <code translate="no" v-pre>validateExitFor</code> checks that <code translate="no" v-pre>autoExit</code> is enabled and that the position&#x27;s configured trigger condition (tick, price/reserves, or bin buffer) has been met. For Liquidity Book positions, it also requires withdrawal of the full balance from each bin with withdrawable liquidity in the configured range. Slippage, price impact, and exit delay are enforced off-chain by the keeper when quoting and simulating the route.</p>
 <p>A trigger price determines when the position becomes eligible to exit — it is <strong>not</strong> a guaranteed execution price. Execution still requires a quote within your slippage and price-impact limits, plus either fee coverage or <a href="../gas-account/">Prepaid Gas Account</a> funds to pay network gas.</p>
 <p>Auto-Exit carries a <code translate="no" v-pre>0.09%</code> withdrawal fee on the position plus <code translate="no" v-pre>1.2%</code> on collected rewards; see <a href="../../fees/">Fees</a>.</p>
 
