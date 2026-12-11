@@ -22,7 +22,7 @@ Choose **Lower** (exit if price drops below the trigger), **Upper** (exit if pri
 
 - Concentrated-liquidity and Ekubo positions store tick triggers (`triggerTickLow`, `triggerTickHigh`) snapped to pool tick spacing.
 - Fungible LP positions store pool price triggers (`triggerPriceLow`, `triggerPriceHigh`, with selectable base and quote tokens on multi-token pools) and can also enforce low-reserve triggers (`triggerReservesLow`).
-- Liquidity Book (Bin) positions trigger relative to the active bin via `exitBufferBelow` and `exitBufferAbove`.
+- For Liquidity Book (Bin) positions, the lower trigger qualifies when the pool's active bin is more than `exitBufferBelow` bins below the position's lowest configured bin. The upper trigger qualifies when the active bin is more than `exitBufferAbove` bins above the highest configured bin.
 - Each trigger side has its own output token (`exitTokenOutLow`, `exitTokenOutHigh`), defaulting to the chain's native token.
 
 When both triggers are enabled, the lower trigger must stay strictly below the upper trigger.
@@ -35,7 +35,7 @@ On chains with `ExitDelaySettingsRegistry`, a separate **Delay before exiting (m
 
 ### On-Chain Enforcement, Timing, and Fees
 
-On-chain `validateExitFor` checks that `autoExit` is enabled and that the position's configured trigger condition (tick, price/reserves, or bin buffer) has been met. Slippage, price impact, and exit delay are enforced off-chain by the keeper when quoting and simulating the route.
+On-chain `validateExitFor` checks that `autoExit` is enabled and that the position's configured trigger condition (tick, price/reserves, or bin buffer) has been met. For Liquidity Book positions, it also requires withdrawal of the full balance from each bin with withdrawable liquidity in the configured range. Slippage, price impact, and exit delay are enforced off-chain by the keeper when quoting and simulating the route.
 
 A trigger price determines when the position becomes eligible to exit — it is **not** a guaranteed execution price. Execution still requires a quote within your slippage and price-impact limits, plus either fee coverage or [Prepaid Gas Account](gas-account.md) funds to pay network gas.
 
